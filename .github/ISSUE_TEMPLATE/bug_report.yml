@@ -1,0 +1,31 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security issue?** Do not file it here. See SECURITY.md.
+        Remove any secrets and personal data (emails, names) from logs and screenshots.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [webserver (API/agent), web app (UI), landing page, docs, CI]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations: { required: true }
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python/Node versions, how you run it (local / hosted), commit hash

@@ -1,0 +1,40 @@
+name: web-app
+
+on:
+  push:
+    branches: [main]
+    paths: ['sales-frontend/**', '.github/workflows/web-app.yml']
+  pull_request:
+    paths: ['sales-frontend/**', '.github/workflows/web-app.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: sales-frontend/apps/web
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: sales-frontend/apps/web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm test
+      - name: Build
+        run: pnpm build
+        env:
+          # Build-time placeholders only; no real project is contacted.
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key

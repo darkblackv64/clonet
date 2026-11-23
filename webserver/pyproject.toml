@@ -1,0 +1,89 @@
+[project]
+name = "webserver"
+version = "0.1.0"
+description = "Clonett API: sales assistant agent, integrations and lead pipeline"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-openai>=1.0.2",
+    "langchain-anthropic>=1.0.3",
+    "langchain_tavily>=0.2.13",
+    "pydantic>=2.0.0",
+    "rich>=14.0.0",
+    "jupyter>=1.0.0",
+    "ipykernel>=6.20.0",
+    "tavily-python>=0.5.0",
+    "httpx>=0.28.1",
+    "dnspython>=2.6.0",
+    "markdownify>=1.2.0",
+    "deepagents>=0.2.6",
+    "python-dotenv>=1.0.0",
+    "langgraph-cli[inmem]>=0.1.55",
+    "langchain-google-genai>=3.1.0",
+    # FastAPI server
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "sse-starlette>=2.1.0,<2.2.0",
+    # Google APIs
+    "google-auth>=2.23.0",
+    "google-auth-oauthlib>=1.1.0",
+    "google-auth-httplib2>=0.1.1",
+    "google-api-python-client>=2.100.0",
+    "python-multipart>=0.0.22",
+    # Database + auth
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29.0",
+    "pyjwt[crypto]>=2.8.0",
+    "apscheduler>=3.11.3",
+    "slack-sdk>=3.40.0",
+    "phonenumbers>=9.0.41",
+    "cryptography>=43.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.11.1",
+    "ruff>=0.6.1",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=73.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["research_agent"]
+package-dir = {"research_agent" = "deep_research/research_agent"}
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
+
+[tool.ruff]
+lint.select = [
+    "E",    # pycodestyle
+    "F",    # pyflakes
+    "I",    # isort
+    "D",    # pydocstyle
+    "D401", # First line should be in imperative mood
+    "T201",
+    "UP",
+]
+lint.ignore = [
+    "UP006",
+    "UP007",
+    "UP035",
+    "D417",
+    "E501",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "UP"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+

@@ -1,0 +1,30 @@
+name: landing
+
+on:
+  push:
+    branches: [main]
+    paths: ['clonet-landing/**', '.github/workflows/landing.yml']
+  pull_request:
+    paths: ['clonet-landing/**', '.github/workflows/landing.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: clonet-landing
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: clonet-landing/.nvmrc
+          cache: npm
+          cache-dependency-path: clonet-landing/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm run build

@@ -1,0 +1,490 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  --background: #fafbfc;
+  --foreground: #1a1f36;
+
+  --card: #ffffff;
+  --card-foreground: #1a1f36;
+
+  --popover: #ffffff;
+  --popover-foreground: #1a1f36;
+
+  /* Primary - Refined teal accent */
+  --primary: #0d9488;
+  --primary-foreground: #ffffff;
+
+  /* Secondary */
+  --secondary: #f1f5f9;
+  --secondary-foreground: #334155;
+
+  /* Muted */
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+
+  /* Accent */
+  --accent: #14b8a6;
+  --accent-foreground: #ffffff;
+
+  /* Destructive */
+  --destructive: #ef4444;
+
+  /* Border colors */
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #0d9488;
+
+  /* Chart colors */
+  --chart-1: #0d9488;
+  --chart-2: #14b8a6;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #ef4444;
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1f36;
+  --sidebar-primary: #0d9488;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #334155;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #0d9488;
+
+  /* Custom Sales AI colors */
+  --text-primary: #1a1f36;
+  --text-secondary: #64748b;
+  --text-tertiary: #94a3b8;
+
+  --bg-primary: #fafbfc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  --bg-hover: #f8fafc;
+  --bg-active: #f1f5f9;
+  --bg-banner: rgba(241, 245, 249, 0.8);
+  --bg-sidebar: #ffffff;
+
+  --accent-primary: #0d9488;
+  --accent-hover: #14b8a6;
+  --accent-active: #0f766e;
+
+  --border-default: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --border-input: #e2e8f0;
+  --border-card: #e2e8f0;
+  --border-card-hover: #cbd5e1;
+  --border-focus: rgba(13, 148, 136, 0.4);
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+
+  /* Brand colors */
+  --hubspot: #FF7A59;
+  --salesforce: #00A1E0;
+  --google-blue: #4285F4;
+  --google-red: #EA4335;
+  --google-yellow: #FBBC05;
+  --google-green: #34A853;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Outfit", system-ui, sans-serif;
+  }
+}
+
+/* Custom scrollbar for light theme */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* Sidebar component styles */
+@layer components {
+  .sidebar-icon {
+    @apply flex-shrink-0;
+  }
+
+  .sidebar-content {
+    @apply flex flex-col gap-0.5 min-w-0;
+  }
+
+  .sidebar-title {
+    @apply text-[15px] font-medium text-[var(--text-primary)] leading-tight;
+  }
+
+  .sidebar-subtitle {
+    @apply text-[13px] font-normal text-[var(--text-secondary)] leading-snug;
+  }
+
+  .sidebar-item:hover .sidebar-subtitle {
+    @apply text-[var(--text-primary)];
+  }
+
+  /* Compact sidebar item hover tooltip */
+  .sidebar-tooltip {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Logo styles - LARGER sizes for v2.1 */
+@layer components {
+  .logo-container {
+    @apply text-center;
+    margin-bottom: 40px;
+  }
+
+  /* Desktop logo - 180px */
+  .logo {
+    height: 180px;
+    width: auto;
+    object-fit: contain;
+    transition: height 300ms ease;
+  }
+
+  /* Tablet sizes (768px - 1199px) - 150px */
+  @media (max-width: 1199px) {
+    .logo {
+      height: 150px;
+    }
+
+    .logo-container {
+      margin-bottom: 32px;
+    }
+  }
+
+  /* Mobile sizes (<768px) - 120px */
+  @media (max-width: 768px) {
+    .logo {
+      height: 120px;
+    }
+
+    .logo-container {
+      margin-bottom: 24px;
+    }
+  }
+
+  /* Extra small mobile (<375px) */
+  @media (max-width: 375px) {
+    .logo {
+      height: 100px;
+    }
+
+    .logo-container {
+      margin-bottom: 20px;
+    }
+  }
+}
+
+/* Chat input container styles */
+@layer components {
+  .chat-input-container {
+    @apply mb-6;
+  }
+
+  /* Mobile adjustments for chat input */
+  @media (max-width: 768px) {
+    .chat-input-container {
+      @apply gap-2 px-3 py-2.5;
+      border-radius: 10px;
+    }
+
+    .chat-button,
+    .mode-toggle,
+    .chat-button-submit {
+      @apply size-8;
+      border-radius: 6px;
+    }
+
+    .chat-button svg,
+    .mode-toggle svg,
+    .chat-button-submit svg {
+      @apply size-4;
+    }
+  }
+}
+
+/* Quick action cards - mobile improvements */
+@layer components {
+  .quick-action-card {
+    min-height: 60px;
+  }
+
+  @media (max-width: 768px) {
+    .quick-action-card {
+      @apply px-4 py-3;
+      border-radius: 10px;
+    }
+
+    .action-text {
+      @apply text-[14px] leading-tight;
+    }
+
+    .action-icons {
+      @apply gap-1.5;
+    }
+  }
+}
+
+/* Connection banner mobile styles */
+@layer components {
+  @media (max-width: 768px) {
+    .connection-banner {
+      @apply px-3 py-2.5;
+    }
+
+    .banner-logo {
+      @apply size-5;
+    }
+
+    .banner-title {
+      @apply text-[13px];
+    }
+  }
+}
+
+/* Smooth transitions for interactive elements */
+@layer utilities {
+  .transition-smooth {
+    transition: all 200ms ease;
+  }
+
+  .transition-card {
+    transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .transition-fade {
+    transition: opacity 300ms ease-in-out;
+  }
+
+  .transition-press {
+    transition: all 100ms ease;
+  }
+}
+
+/* Responsive text utilities */
+@layer utilities {
+  .desktop-text {
+    @apply hidden lg:inline;
+  }
+
+  .mobile-text {
+    @apply inline lg:hidden;
+  }
+
+  .hide-on-mobile {
+    @apply hidden md:flex;
+  }
+
+  .show-on-mobile {
+    @apply flex md:hidden;
+  }
+}
+
+/* Screen reader only utility */
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+
+/* Hover states only for devices that support hover */
+@layer utilities {
+  @media (hover: hover) {
+    .hover-lift:hover {
+      transform: translateY(-4px);
+    }
+
+    .hover-glow:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+  }
+}
+
+/* Touch device active states */
+@layer utilities {
+  .touch-press:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Login — brand-first atmosphere (teal system tokens) */
+@layer components {
+  .login-shell {
+    background-color: var(--bg-primary);
+  }
+
+  .login-shell__wash {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% -10%, rgba(13, 148, 136, 0.22), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 0% 100%, rgba(15, 118, 110, 0.12), transparent 50%),
+      radial-gradient(ellipse 45% 35% at 100% 80%, rgba(20, 184, 166, 0.14), transparent 45%);
+  }
+
+  .login-shell__grid {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0.45;
+    background-image:
+      linear-gradient(rgba(26, 31, 54, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26, 31, 54, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  }
+
+  .login-shell__orb {
+    pointer-events: none;
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(48px);
+    opacity: 0.35;
+    animation: login-drift 14s ease-in-out infinite alternate;
+  }
+
+  .login-shell__orb--a {
+    top: 12%;
+    left: 8%;
+    width: 220px;
+    height: 220px;
+    background: rgba(13, 148, 136, 0.35);
+  }
+
+  .login-shell__orb--b {
+    right: 6%;
+    bottom: 10%;
+    width: 280px;
+    height: 280px;
+    background: rgba(20, 184, 166, 0.28);
+    animation-delay: -4s;
+    animation-duration: 18s;
+  }
+}
+
+@keyframes login-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(24px, -18px) scale(1.06);
+  }
+}
+
+@keyframes integration-cue-char-in {
+  from {
+    opacity: 0;
+    transform: translate(-0.5em, 0.7em) rotate(-16deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes integration-cue-out {
+  from {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-50%) translateX(0.4em);
+  }
+}
+
+@layer components {
+  .integration-connected-cue {
+    transform: translateY(-50%);
+    color: var(--cue-celestial, #5ec8ff);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--cue-celestial, #5ec8ff) 35%, transparent);
+  }
+
+  .integration-connected-cue--in .integration-connected-cue__char {
+    opacity: 0;
+    animation: integration-cue-char-in 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .integration-connected-cue--out {
+    animation: integration-cue-out 600ms ease-in both;
+  }
+}

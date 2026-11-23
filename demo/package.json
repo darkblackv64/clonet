@@ -1,0 +1,8 @@
+{
+  "name": "clonet-demo-tools",
+  "private": true,
+  "description": "Screenshot tooling for the local demo (see ../demo/README.md)",
+  "type": "module",
+  "scripts": { "screenshots": "node screenshots.mjs" },
+  "dependencies": { "puppeteer-core": "24.10.0" }
+}

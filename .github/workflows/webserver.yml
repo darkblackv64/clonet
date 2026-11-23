@@ -1,0 +1,58 @@
+name: webserver
+
+on:
+  push:
+    branches: [main]
+    paths: ['webserver/**', '.github/workflows/webserver.yml']
+  pull_request:
+    paths: ['webserver/**', '.github/workflows/webserver.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: webserver
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen --extra dev
+      # Real-bug rules only (undefined names, unused imports/variables, syntax errors).
+      # The full ruleset in pyproject.toml still has ~1.5k style findings; see ROADMAP.md.
+      - run: uv run ruff check . --isolated --select F,E9 --exclude .venv
+
+  pytest:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: clonet_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+asyncpg://postgres:test@localhost:5432/clonet_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync --frozen --extra dev
+      - name: Build test database from migrations
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          scripts/setup_test_db.sh postgresql://postgres:test@localhost:5432/clonet_test
+      - name: Run tests
+        run: uv run pytest -q -rs | tee pytest.log
+      - name: Fail if database tests were skipped
+        # Without this, a broken DB setup would silently skip ~150 tests and CI would stay green.
+        run: "! grep -q 'TEST_DATABASE_URL not set' pytest.log"

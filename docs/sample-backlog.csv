@@ -1,0 +1,11 @@
+Name,Last Name,Company,Email,Phone,Timezone,Title,Notes
+Maria,Lopez,Northwind Traders,maria.lopez@gmail.com,+51 987 654 321,,Head of Sales,Met at trade show
+James,Carter,Contoso Ltd,james.carter@outlook.com,+1 415 555 0134,America/Los_Angeles,VP Growth,Asked for pricing in March
+Aiko,Tanaka,Fabrikam KK,aiko.tanaka@yahoo.co.jp,+81 3 4567 8901,,Operations Manager,
+Priya,Nair,Adventure Works,priya.nair@gmail.com,,,CEO,Referred by a customer
+Tom,Becker,Litware Inc,tom@litware-nonexistent-zq9.com,,,CTO,Domain does not exist (expect invalid_email after Verify)
+Sara,Quinn,Tailspin Toys,,,,Founder,No email (expect skipped: email is empty)
+Leo,Martins,Wingtip,not-an-email,,,Buyer,Bad format (expect skipped: invalid email format)
+Nina,Ortiz,Proseware,"nina.ortiz@gmail.com; nina@proseware-zq9.com",,,Director,Two emails in one cell (first one is kept)
+Maria,Lopez,Northwind Traders,maria.lopez@gmail.com,,,Head of Sales,Duplicate of row 2 (expect counted as duplicate)
+Omar,Haddad,Margie's Travel,omar.haddad@mailinator.com,,,Owner,Disposable domain (expect invalid_email after Verify)

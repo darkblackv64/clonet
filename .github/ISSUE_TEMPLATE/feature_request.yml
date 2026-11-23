@@ -1,0 +1,21 @@
+name: Feature request
+description: Propose an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve, and for whom?
+      description: Describe the situation, not the solution. Check ROADMAP.md first.
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+  - type: checkboxes
+    id: gate
+    attributes:
+      label: Principles
+      options:
+        - label: This keeps human approval before every send and external write
+          required: true
