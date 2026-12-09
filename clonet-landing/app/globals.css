@@ -2,15 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ===== CPCompany Font ===== */
-@font-face {
-  font-family: 'CPCompany';
-  src: url('/fonts/CPCompany-Regular.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* ===== Custom Properties ===== */
 :root {
   --bg: #f5f5f0;
@@ -20,7 +11,7 @@
   --text-dark: #111;
   --card-bg: #fff;
   --input-bg: #e8e8e3;
-  --font: 'CPCompany', 'DM Sans', system-ui, sans-serif;
+  --font: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
   --layout-side: 32px;
   --header-height: 100px;
   --gutter: 40px;

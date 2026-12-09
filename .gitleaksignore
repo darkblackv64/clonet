@@ -1,0 +1,3 @@
+# Reviewed false positives (gitleaks fingerprints). Add only after checking the value is fake.
+# demo/seed.sql: a made-up org UUID that follows the word "hubspot" in demo data.
+996f40c647fcefcf41f04bcbbfa100bf35730a4d:demo/seed.sql:hubspot-api-key:16

@@ -15,7 +15,7 @@ const config: Config = {
         'text-dark': '#111',
       },
       fontFamily: {
-        sans: ['CPCompany', 'var(--font-dm-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-dm-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
       },
       spacing: {
         'layout-side': '125px',

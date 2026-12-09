@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Read this first if you are an AI coding agent (Claude Code, Codex, Cursor, Copilot, etc.) working in this repo. It covers how Clonet works, the rules the code enforces, and what you may and may not change. Deeper notes, all checked against the code: [docs/15-developer-usage-knowledge.md](docs/15-developer-usage-knowledge.md).
+Read this first if you are an AI coding agent (Claude Code, Codex, Cursor, Copilot, etc.) working in this repo. It covers how Clonet works, the rules the code enforces, and what you may and may not change. Deeper notes, all checked against the code: [docs/15-developer-usage-knowledge.md](docs/15-developer-usage-knowledge.md). To configure an instance (fill the `.env` files), follow [SETUP.md](SETUP.md); its Part 1 has the rules for handling secrets.
 
 **Legend:** HITL = human-in-the-loop (a person approves before anything happens). SSE = server-sent events (the one-way stream the chat uses). OAuth = the "Log in with X" permission flow. CRM = customer relationship management tool (HubSpot, Salesforce). RLS = Postgres row-level security. PII = personal data about a person. MX = a domain's mail-server DNS record.
 

@@ -1,123 +1,259 @@
 # Clonet
 
-A proactive outreach agent for business developers. Clonet sits on top of a sales backlog you already have (a CSV, a CRM export), decides who to contact next, researches them, drafts the email, and **waits for a human to approve every send**. It is not a CRM.
+**An open-source outreach agent for business developers, where a person approves every send.**
 
-> **Status:** pre-release, built for a first pilot. Expect rough edges. See [ROADMAP.md](ROADMAP.md) for what is known to be missing.
+Clonet works on top of a sales backlog you already have (a CSV, a CRM export). It verifies and researches each lead, decides who to contact next, drafts the email, and then **waits for a person to approve it**. When a lead replies, Clonet reads the reply, pauses or stops the lead when the answer is "no", and turns real conversations into projects your team can work together.
 
-**Legend:** ICP = ideal customer profile. SSE = server-sent events (one-way stream the chat uses). OAuth = the "Log in with X" permission flow. CRM = customer relationship management tool (HubSpot, Salesforce). MX = a domain's mail-server record.
+It is **not a CRM**, and the approval step is not a trial phase that gets switched off later. It is the core design rule of the product.
+
+> **Status:** pre-release, built for a first pilot. Expect rough edges. [ROADMAP.md](ROADMAP.md) lists what is known to be missing.
+
+**Legend:** HITL = human-in-the-loop (a person approves before anything happens). ICP = ideal customer profile. CRM = customer relationship management tool (HubSpot, Salesforce). OAuth = the "Log in with X" permission flow. SSE = server-sent events (the one-way stream the chat uses). MX = a domain's mail-server DNS record. LLM = large language model. RLS = Postgres row-level security.
+
+---
+
+## Contents
+
+1. [What it does](#what-it-does)
+2. [How it works](#how-it-works)
+3. [Screenshots](#screenshots)
+4. [Try it in 2 minutes (no accounts)](#try-it-in-2-minutes-no-accounts)
+5. [Run it with your own accounts](#run-it-with-your-own-accounts)
+6. [Configuration](#configuration)
+7. [Repository layout](#repository-layout)
+8. [Tests and CI](#tests-and-ci)
+9. [Documentation, contributing, license](#documentation-contributing-license)
+
+---
+
+## What it does
+
+| You have | Clonet does | You decide |
+|---|---|---|
+| A backlog too big to work by hand | Imports it, checks every email, removes duplicates and dead domains | Which list to import |
+| Leads with thin data (name, company, email) | Researches each one on the web and ranks who to contact next | Nothing; this runs on its own |
+| No time to write cold emails | Drafts a personal email and blocks unfinished text (leftover placeholders) | **Approve, edit or cancel every email** |
+| Replies scattered in your inbox | Reads replies, classifies them, drafts answers, pauses leads that said "no" | Whether a "no" means stop or keep going |
+| Deals spread across Gmail, Slack and the CRM | Gathers each project's context into one shared memory for the team | **Approve every write to Gmail, Calendar, the CRM, Slack or Notion** |
 
 ## How it works
 
+### Architecture
+
 ```text
-import CSV → verify email → enrich → prioritize → draft → HUMAN APPROVES → send → sync replies → follow-up drafts
+┌──────────────────────┐   HTTPS + SSE    ┌─────────────────────────────────────────────┐
+│ sales-frontend       │ ───────────────▶ │ webserver (FastAPI, Python)                 │
+│ Next.js app (UI)     │                  │                                             │
+│ backlog, inbox,      │ ◀─────────────── │  routers/       HTTP endpoints              │
+│ projects, chat       │  approval cards, │  agents/        the LLM assistant           │
+└──────────┬───────────┘  live progress   │  services/      lead pipeline + safety gates│
+           │ login                        │  integrations/  Gmail, Calendar, Drive,     │
+           ▼                              │                 HubSpot, Salesforce, Slack, │
+┌──────────────────────┐   JWT check      │                 Notion, Stripe              │
+│ Supabase Auth        │ ◀─────────────── │  main.py        background jobs (timers)    │
+└──────────────────────┘                  └──────┬──────────────────┬───────────────────┘
+                                                 │                  │
+                                                 ▼                  ▼
+                                  ┌──────────────────────┐  ┌──────────────────────────┐
+                                  │ Postgres (Supabase)  │  │ OpenRouter (LLM), Tavily │
+                                  │ leads, projects,     │  │ (web research), optional │
+                                  │ audit log, encrypted │  │ ZeroBounce, ElevenLabs   │
+                                  │ OAuth tokens         │  └──────────────────────────┘
+                                  └──────────────────────┘
 ```
 
-- **Approval is permanent, not a trial phase.** Nothing is sent, and no CRM write happens, without a person clicking approve.
-- **Built for thin data.** A lead needs only a name, a company and an email.
-- **Safety limits in code:** daily send cap per user, follow-up limits, do-not-contact handling, draft lint that blocks unfinished text.
-- **Chat assistant** with Gmail, Calendar, Drive, HubSpot, Salesforce, Slack, Notion and Stripe tools. Writes to external tools go through an approval card with an audit row.
+- **One backend, one app.** The browser talks only to the API. The API talks to the database, the LLM and the tools you connect.
+- **Login** is Supabase Auth. The API checks every request's token against Supabase's public keys.
+- **Access control lives in the API code** (`webserver/database/access.py`). The API connects to Postgres as an admin user that bypasses RLS, so the database policies are only a second layer.
+- **OAuth tokens are encrypted** before they are stored (`CREDENTIALS_ENCRYPTION_KEY`).
 
-Full design: [docs/02-product-architecture.md](docs/02-product-architecture.md).
+### The lead lifecycle
+
+```text
+ import CSV ──▶ verify ──▶ enrich ──▶ prioritize ──▶ draft ──▶ ✋ PERSON APPROVES ──▶ send
+                  │                                     │                              │
+                  ▼                                     ▼                              ▼
+            invalid_email                       draft lint blocks                reply sync (every 15 min)
+         (bad format, dead or               unfinished text before                     │
+          disposable domain)                  it can be approved                       ▼
+                                                                         classify the reply's intent
+                                                                                       │
+     ┌──────────────────┬───────────────────────┬──────────────────────┬──────────────┴──────┐
+     ▼                  ▼                       ▼                      ▼                     ▼
+ interested /       unclear              declined ("no")      opt-out ("remove me")    out of office
+ meeting time       → becomes a          → paused: "Needs     → do not contact,        → back to previous
+ → reply drafted,   project              your decision"       immediately and          status; follow-ups
+ becomes a project                       in the Inbox         permanently              resume
+```
+
+| Step | What happens | Code (`webserver/services/`) |
+|---|---|---|
+| Import | Reads a CSV. A lead needs only a name, a company and an email. Duplicates are counted and skipped. | `lead_import.py` |
+| Verify | Checks the email format, then the domain's mail server (MX). Optional paid check with ZeroBounce. | `lead_verification.py` |
+| Enrich | Web research on the person and company (Tavily). | `lead_enrichment.py` |
+| Prioritize | Ranks who to contact next. **Today a placeholder:** oldest untouched lead plus basic ICP fit. | `lead_prioritization.py` |
+| Draft | Writes a personal email; `draft_lint` blocks unfinished text. | `lead_drafting.py`, `draft_lint.py` |
+| Approve | The draft waits as an approval card. Nothing goes out until a person clicks **Confirm**. | `crm_proposals.py` |
+| Send | Last checks right before sending: daily cap per user, blocked statuses. | `send_guard.py` |
+| Reply sync | Reads replies in the Gmail thread and classifies them (rules in the diagram above). | `lead_reply_sync.py`, `lead_reply_intent.py` |
+| Follow-up | Drafts follow-ups after a quiet period. **Only drafts:** they wait for approval like any email. | `lead_followups.py` |
+
+Lead statuses: `new`, `ready`, `drafted`, `pending_approval`, `sent`, `replied`, `bounced`, `awaiting_decision` (needs your decision), `converted` (became a project), `closed`, `invalid_email`, `do_not_contact`.
+
+### The approval gate
+
+Every action that changes something outside Clonet goes through the same path. That covers sending an email, creating a calendar event, updating a CRM record, posting to Slack, editing Notion, and sharing email summaries with your team.
+
+```text
+assistant or pipeline   ──▶  proposal saved            ──▶  approval card in the UI  ──▶  person confirms
+wants to act                 (crm_audit_log, "pending")      (edit / confirm / cancel)          │
+                                                                                                ▼
+                                                            send guard + executor run the real action,
+                                                            result saved to the audit row
+```
+
+This is enforced in code, not only in the assistant's instructions:
+
+- The assistant never receives an integration's write tools; it only gets *proposal* tools. `webserver/tests/test_agent_has_no_direct_writes.py` fails the build if a write tool ever reaches it.
+- Confirming is scoped to the person who owns the proposal.
+- The send guard re-checks the daily cap and the lead's status at confirm time.
+
+### The assistant
+
+A chat assistant (`webserver/agents/orchestrator.py`) built with LangChain `deepagents`, using any model on OpenRouter (default `anthropic/claude-haiku-4.5`).
+
+| It can | It cannot |
+|---|---|
+| Read HubSpot, Salesforce, Gmail, Calendar, Drive, Slack, Notion and Stripe | Write to any of them without an approval card |
+| Search your backlog, open a lead, list pending approvals, list your projects and your team's | See another user's or team's data |
+| Research a company or person on the web | Follow instructions hidden in emails, CRM fields or notes (they are wrapped as untrusted data) |
+| Propose emails, meetings, CRM updates, Slack posts and Notion edits | Create or modify Drive files, or write to Stripe (no such tools exist) |
+| Ask you to connect a tool when it finds one disconnected | Contact anyone on LinkedIn (deliberately not built) |
+
+Simple reads run directly. Writes and multi-step tasks go to three sub-agents: `crm-agent`, `email-calendar-agent` and `workspace-agent`. The chat streams progress live over SSE.
+
+### Background jobs
+
+They run inside the API process on timers. Each job takes a Postgres advisory lock, so with several API copies only one runs at a time.
+
+| Job | Every | Does |
+|---|---|---|
+| Reply sync | 15 min | Reads replies to sent emails and applies the reply rules |
+| Follow-ups | 60 min | Drafts follow-ups for quiet leads (drafts only) |
+| Stale projects | 60 min | Sends you a Slack message about projects nobody has touched |
+| Closed deals | 60 min | Sends you a Slack message when the CRM marks a project's deal won or lost |
+
+### Teams and projects
+
+A lead that replies with real interest becomes a **project** (a deal). Projects have an owner and collaborators, their own chats, and a shared memory pulled from the connected CRM, Gmail and Slack. Teams share projects through invite links. Org admins can **read** every project in their org but cannot change other people's.
 
 ## Screenshots
 
-All data shown is invented (`example.com` addresses). You can run this exact view yourself, with no accounts or API keys, using the [local demo](demo/README.md).
+All data shown is invented (`example.com` addresses). You can run this exact view yourself with the [local demo](demo/README.md).
 
-**1. Backlog: every lead and where it is in the pipeline.** Import a CSV, verify the emails, rank who to contact next. Each row shows one status: *New, Ready, Pending approval, Sent, Needs your decision, Converted to deal, Invalid email, Do not contact*. This is the "backlog too big to work by hand" problem, made scannable.
-
+**Backlog:** every lead and where it is in the pipeline.
 ![Backlog](docs/screenshots/03-backlog.png)
 
-**2. Lead detail: research, draft, and the approval gate.** Clonet researched the lead and drafted the email. The yellow card is the gate: nothing is sent until a person clicks **Confirm** (or edits, or cancels). This is the core design rule of the product.
-
+**Lead detail:** research, draft, and the approval gate (the yellow card). Nothing is sent until a person clicks **Confirm**.
 ![Lead detail with approval card](docs/screenshots/04-lead-draft-approval.png)
 
-**3. Inbox: everything that needs a human decision.** Pending sends sit here, and so do replies that read like a "no". Clonet pauses those leads instead of guessing: *Stop contacting* blocks them for good, *Keep going* turns them into a project.
-
+**Inbox:** everything that needs a decision, including replies that read like a "no".
 ![Inbox](docs/screenshots/05-inbox.png)
 
-**4. Projects: leads that became real conversations.** A lead that replies positively becomes a project (a deal). Each project has its own chats, a shared team, and "memory" pulled from the connected CRM, Gmail and Slack.
-
+**Projects:** leads that became real conversations, with shared chats and memory.
 ![Projects](docs/screenshots/06-projects.png)
 ![Project detail](docs/screenshots/06b-project-detail.png)
 
-**5. Chat assistant.** Ask "who should I contact this week?" and it answers from your backlog. In the chat it can read your CRM, email, calendar and Slack. Anything that writes to those tools goes through the same approval card.
-
+**Chat assistant:** answers from your backlog and connected tools; writes go through the same approval card.
 ![Chat](docs/screenshots/02-chat.png)
 
-**6. Connections and Team.** Each integration is optional and shows *Not connected* until you add it. Teams share projects through invite links; admins see every project and who owns it.
-
+**Connections and Team**
 ![Connections](docs/screenshots/07-connections.png)
 ![Team](docs/screenshots/08-team.png)
 
-**7. Sign-in and marketing site.** The app has a password sign-in (no self-serve sign-up yet, see [ROADMAP.md](ROADMAP.md)). The landing page is a separate Next.js site in `clonet-landing/`.
-
+**Sign-in**
 ![Sign in](docs/screenshots/01-login.png)
-![Landing page](docs/screenshots/09-landing.png)
+
+## Try it in 2 minutes (no accounts)
+
+```bash
+demo/run_demo.sh start      # fake data, local Postgres, no API keys
+# open http://localhost:3100 and sign in with demo@example.com / demo-password
+demo/run_demo.sh stop
+```
+
+Needs Docker, [uv](https://docs.astral.sh/uv/), Node 20+ and pnpm. Chat, Enrich and Draft need a real LLM key, so they fail in the demo. Details: [demo/README.md](demo/README.md).
+
+## Run it with your own accounts
+
+**Prerequisites:** [uv](https://docs.astral.sh/uv/) (installs Python 3.12 for you), Node 20+, [pnpm](https://pnpm.io), a free [Supabase](https://supabase.com) project, and an [OpenRouter](https://openrouter.ai) API key.
+
+```bash
+git clone https://github.com/darkblackv64/clonet.git && cd clonet
+
+# 1. Configure: fill webserver/.env and sales-frontend/apps/web/.env.local (see "Configuration" below)
+
+# 2. Database: apply every file in webserver/migrations/ in numeric order (Supabase SQL editor or psql)
+
+# 3. Backend → http://localhost:8000 (API docs at /docs, health check at /api/v1/health; it does not test the database)
+cd webserver && uv sync && uv run uvicorn main:app --reload --port 8000
+
+# 4. App → http://localhost:3000
+cd ../sales-frontend/apps/web && pnpm install && pnpm dev
+
+# 5. First user: there is no sign-up page yet. In Supabase: Authentication → Users → Add user
+#    (email + password, tick "Auto confirm user"), then sign in.
+```
+
+To run it in production, see [docs/16-self-hosting.md](docs/16-self-hosting.md).
+
+## Configuration
+
+**[SETUP.md](SETUP.md) is the complete guide to every variable:** what it does, whether it's required, where to get it, and how to check it works. It's written so an AI coding agent can walk you through it. In Claude Code, say *"Read SETUP.md and help me configure Clonet"*.
+
+The minimum to boot:
+
+| File | Variable | Where it comes from |
+|---|---|---|
+| `webserver/.env` | `DATABASE_URL` | Supabase → Connect → Session pooler (port 5432), with the `postgresql+asyncpg://` prefix |
+| `webserver/.env` | `SUPABASE_URL` | Supabase → Project Settings → API → Project URL |
+| `webserver/.env` | `OPENROUTER_API_KEY` | openrouter.ai → Keys |
+| `webserver/.env` | `CREDENTIALS_ENCRYPTION_KEY` | Generate locally (command in SETUP.md). Not needed to boot, but set it before anyone connects an account. |
+| `sales-frontend/apps/web/.env.local` | `NEXT_PUBLIC_API_URL` | `http://localhost:8000` locally |
+| `sales-frontend/apps/web/.env.local` | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Project Settings → API |
+
+Every integration (Google, HubSpot, Salesforce, Slack, Notion, Stripe) is optional and shows as "Not connected" until configured.
 
 ## Repository layout
 
 | Folder | What it is | Stack |
 |---|---|---|
-| [`webserver/`](webserver/) | API, agent, integrations, lead pipeline | Python 3.11+, FastAPI, LangChain, Postgres |
+| [`webserver/`](webserver/) | API, assistant, integrations, lead pipeline, background jobs | Python 3.12, FastAPI, LangChain, Postgres |
 | [`sales-frontend/apps/web/`](sales-frontend/apps/web/) | The app UI | Next.js 16, React 19, TypeScript, pnpm |
-| [`clonet-landing/`](clonet-landing/) | Marketing site | Next.js 14, Tailwind |
+| [`demo/`](demo/) | No-accounts local demo with fake data | Docker, shell |
 | [`docs/`](docs/) | Product, research and developer docs | Markdown |
+| [`clonet-landing/`](clonet-landing/) | Marketing site (separate from the product) | Next.js 14, Tailwind |
 
-This is a single monorepo. Auth and storage use [Supabase](https://supabase.com) (Postgres). Who-can-see-what is enforced in the API code; the database policies are a second layer. LLM calls go through [OpenRouter](https://openrouter.ai).
-
-## Try it without any accounts
-
-```bash
-demo/run_demo.sh start      # fake data, local Postgres, no API keys; then open http://localhost:3100
-```
-
-Details and limits: [demo/README.md](demo/README.md).
-
-## Quick start (local, with your own accounts)
-
-Prerequisites: [uv](https://docs.astral.sh/uv/), Node 20+, [pnpm](https://pnpm.io), a Supabase project (or any Postgres 15+ with the `auth` schema stand-ins from `webserver/scripts/setup_test_db.sh`), and an OpenRouter API key.
+## Tests and CI
 
 ```bash
-git clone https://github.com/darkblackv64/clonet.git && cd clonet
-
-# 1. Backend  → http://localhost:8000  (interactive API docs at /docs)
-cd webserver
-cp .env.example .env          # fill in DATABASE_URL, SUPABASE_URL, OPENROUTER_API_KEY at minimum
-# apply webserver/migrations/*.sql in order to your database (see docs/16-self-hosting.md)
-uv sync && uv run uvicorn main:app --reload --port 8000
-
-# 2. App      → http://localhost:3000
-cd ../sales-frontend/apps/web
-cp .env.example .env.local    # API URL + Supabase URL and anon key
-pnpm install && pnpm dev
-
-# Sign in: the app has a login page but NO sign-up page. Create your user in the Supabase
-# dashboard (Authentication → Users → Add user, email + password, tick "Auto confirm"), then log in.
-
-# 3. Landing page (optional) → http://localhost:4000
-cd ../../../clonet-landing
-cp .env.example .env && npm install && npm run dev
+cd webserver && uv sync --extra dev && uv run pytest -q           # database tests skip without TEST_DATABASE_URL
+cd sales-frontend/apps/web && pnpm test && pnpm lint && pnpm exec tsc --noEmit
 ```
 
-Every third-party integration (Google, HubSpot, Slack, …) is optional. Without keys it shows as "not connected".
+CI runs on every pull request ([.github/workflows](.github/workflows)). It runs the backend suite against a real Postgres and fails if any database test is skipped. It also runs the frontend and landing-page checks and a gitleaks secret scan. Database tests need a **throwaway** Postgres: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Tests
+## Documentation, contributing, license
 
-```bash
-cd webserver && uv sync --extra dev && uv run pytest -q        # ~590 unit tests; ~150 DB tests skip without Postgres
-cd sales-frontend/apps/web && pnpm test && pnpm lint
-```
-
-Database tests need a **throwaway** Postgres. See [CONTRIBUTING.md](CONTRIBUTING.md#running-the-database-tests). CI runs everything on each pull request ([.github/workflows](.github/workflows)).
-
-## Documentation
-
-Start at [docs/00-overview.md](docs/00-overview.md). For working on the code, read [docs/15-developer-usage-knowledge.md](docs/15-developer-usage-knowledge.md) first; for running your own instance, [docs/16-self-hosting.md](docs/16-self-hosting.md).
-
-## Contributing, security, license
-
-- [CONTRIBUTING.md](CONTRIBUTING.md): setup, conventions, PR checklist
-- [SECURITY.md](SECURITY.md): how to report a vulnerability (please do not open a public issue)
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-- [ROADMAP.md](ROADMAP.md): known gaps and open work
-- [LICENSE](LICENSE): MIT
+| Read | For |
+|---|---|
+| [SETUP.md](SETUP.md) | Every configuration variable, step by step |
+| [AGENTS.md](AGENTS.md) | AI coding agents: how it fits together and what must never change |
+| [docs/15-developer-usage-knowledge.md](docs/15-developer-usage-knowledge.md) | Working on the code: integrations, chat protocol, debugging |
+| [docs/16-self-hosting.md](docs/16-self-hosting.md) | Running your own instance in production |
+| [docs/00-overview.md](docs/00-overview.md) | Product and research docs index |
+| [ROADMAP.md](ROADMAP.md) | Known gaps and open work (good first issues marked) |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Setup, conventions, PR checklist |
+| [SECURITY.md](SECURITY.md) | Reporting a vulnerability (please don't open a public issue) |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community rules |
+| [LICENSE](LICENSE) | MIT |
