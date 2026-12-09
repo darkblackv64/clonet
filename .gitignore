@@ -15,6 +15,10 @@ downloads/
 eggs/
 .eggs/
 lib/
+# The Python rule above also matched the TypeScript source folders below,
+# so a fresh clone could not build the app or the landing page.
+!sales-frontend/apps/web/src/lib/
+!clonet-landing/lib/
 lib64/
 parts/
 sdist/
