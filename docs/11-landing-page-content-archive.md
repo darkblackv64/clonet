@@ -19,7 +19,7 @@ changing the copy, not a design document.*
 > Clonett keeps one shared truth for every deal and runs the next steps across your tools.
 > So SDRs, AEs, and CS never lose context, and your CRM stays accurate without busywork.
 
-**Social proof line:** 20+ revenue leaders in the private beta · Next batch: May 2026
+**Social proof line:** 20+ revenue leaders in the private beta · Next batch: May 2026 *(unverified claim; removed from the live page 2026-12-09)*
 
 ## Compare (Single-player vs. Multiplayer AI)
 

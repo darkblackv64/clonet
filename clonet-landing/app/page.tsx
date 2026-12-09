@@ -56,9 +56,9 @@ export default function HomePage() {
             {/* CTAs */}
             <div className="flex flex-col items-center gap-4">
               <BookDemoButton size="xl" variant="solid" />
-              {/* Social proof */}
+              {/* Trust line: keep it verifiable. No user counts until they are real. */}
               <p className="m-0 hero-proof text-[18px] font-normal">
-                Over 20 revenue leaders are already using Clonett in private beta.
+                Open source. Nothing is sent until you approve it.
               </p>
             </div>
           </div>
