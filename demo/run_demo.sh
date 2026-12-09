@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run Clonett locally with FAKE data and NO accounts or API keys.
+# Run Clonet locally with FAKE data and NO accounts or API keys.
 #
 #   demo/run_demo.sh start    # Postgres (Docker) + stand-in login + API + UI
 #   demo/run_demo.sh landing  # optional: marketing site on :4100

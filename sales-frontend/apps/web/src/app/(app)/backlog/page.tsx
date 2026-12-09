@@ -145,7 +145,7 @@ export default function BacklogPage() {
             Backlog
           </h1>
           <p className="text-sm text-[var(--text-tertiary)] mt-1">
-            The leads Clonett is working through for you — import, verify, prioritize,
+            The leads Clonet is working through for you — import, verify, prioritize,
             then draft outreach. Every send still needs your approval in the Inbox.
           </p>
         </div>

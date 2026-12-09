@@ -1,6 +1,6 @@
 # Security Policy
 
-Clonett handles OAuth tokens for email, calendar and CRM accounts and drafts outbound email, so security reports matter.
+Clonet handles OAuth tokens for email, calendar and CRM accounts and drafts outbound email, so security reports matter.
 
 ## Reporting a vulnerability
 

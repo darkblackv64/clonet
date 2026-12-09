@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Terms and Conditions — Clonett',
-  description: 'Clonett Terms and Conditions',
+  title: 'Terms and Conditions — Clonet',
+  description: 'Clonet Terms and Conditions',
 };
 
 export default function TermsPage() {
@@ -19,17 +19,17 @@ export default function TermsPage() {
         <h1 className="text-3xl font-normal mb-8">Terms and Conditions</h1>
         <div className="prose prose-invert prose-p:text-[var(--text-muted)] prose-p:leading-relaxed max-w-none">
           <p className="text-[var(--text)]/70">
-            Clonett is an AI Revenue Coordination System for B2B sales. These terms govern access and use. Usage implies full acceptance.
+            Clonet is an AI Revenue Coordination System for B2B sales. These terms govern access and use. Usage implies full acceptance.
           </p>
 
           <h2 className="text-xl font-normal text-[var(--text)] mt-8 mb-4">Acceptance of Terms</h2>
           <p>
-            By registering or using Clonett, you accept these terms and third-party conditions (e.g., Notion API). Reject by not using. Updates notified via email/platform; continued use accepts changes.
+            By registering or using Clonet, you accept these terms and third-party conditions (e.g., Notion API). Reject by not using. Updates notified via email/platform; continued use accepts changes.
           </p>
 
           <h2 className="text-xl font-normal text-[var(--text)] mt-8 mb-4">Service Description</h2>
           <p>
-            Clonett provides AI tools for Deal Truth extraction, coordination across HubSpot, Salesforce, Gmail, Google Calendar, Stripe, Notion. Write actions require explicit user confirmation.
+            Clonet provides AI tools for Deal Truth extraction, coordination across HubSpot, Salesforce, Gmail, Google Calendar, Stripe, Notion. Write actions require explicit user confirmation.
           </p>
 
           <h2 className="text-xl font-normal text-[var(--text)] mt-8 mb-4">Accounts and Security</h2>
@@ -44,7 +44,7 @@ export default function TermsPage() {
 
           <h2 className="text-xl font-normal text-[var(--text)] mt-8 mb-4">Intellectual Property</h2>
           <p>
-            You retain input rights; grant us operation license. Clonett owns prompts/outputs; you may use in your org. No training other AIs without permission.
+            You retain input rights; grant us operation license. Clonet owns prompts/outputs; you may use in your org. No training other AIs without permission.
           </p>
 
           <h2 className="text-xl font-normal text-[var(--text)] mt-8 mb-4">Termination</h2>
@@ -59,11 +59,11 @@ export default function TermsPage() {
 
           <h2 className="text-xl font-normal text-[var(--text)] mt-8 mb-4">Notion Integration</h2>
           <p>
-            Clonett integrates via official API for pages/databases (deal notes, playbooks). Authorize with Internal Integration Token; specific permissions.
+            Clonet integrates via official API for pages/databases (deal notes, playbooks). Authorize with Internal Integration Token; specific permissions.
           </p>
           <ul className="list-disc pl-6 space-y-2 text-[var(--text-muted)] leading-relaxed my-4">
             <li>Complies with Notion Developer Terms: No data sales, no unconsented AI training, revocable anytime.</li>
-            <li>Writes (e.g., notion_update_page) need confirmation; data for Clonett features only.</li>
+            <li>Writes (e.g., notion_update_page) need confirmation; data for Clonet features only.</li>
             <li>Revoke: Notion Settings &gt; Integrations. No scraping.</li>
             <li>Transient processing; no permanent storage without approval.</li>
           </ul>

@@ -5,9 +5,9 @@ import { useMemo, useState } from "react";
 import { PromptCard } from "./PromptCard";
 
 const QUICK_ACTION_PROMPTS: Record<string, string> = {
-  "plan-pipeline": `Plan my pipeline from the projects I work in Clonett.
+  "plan-pipeline": `Plan my pipeline from the projects I work in Clonet.
 
-Start with my Clonett projects (not an external CRM). Rank them by urgency using what you
+Start with my Clonet projects (not an external CRM). Rank them by urgency using what you
 know: quiet projects, handoffs I just received, close dates coming up or passed, proposals
 waiting, and large deals. Give me the top few to work this week, each with the reason and
 one concrete next step. Then, only if a CRM is connected, point out where the CRM disagrees
@@ -21,7 +21,7 @@ message I should send.`,
 
   "attention-today": `What needs my attention today?
 
-Look at my Clonett projects, rank them by urgency, and for each of the top few say why it
+Look at my Clonet projects, rank them by urgency, and for each of the top few say why it
 needs me and give one concrete next step. Do not ask me what "attention" means.`,
 
   "prepare-handoffs": `Prepare smooth handoffs between sales stages or team members.

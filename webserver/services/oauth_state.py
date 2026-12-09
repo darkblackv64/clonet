@@ -10,7 +10,7 @@ attacker-controlled: anyone could start their OWN OAuth consent with
 their OWN account on the provider's authorize endpoint directly (no need
 to go through our `/auth/.../initiate` route at all), hand-craft
 `state=<victim_user_id>:hubspot` in that URL, and our callback would bind
-the ATTACKER's connected account to the VICTIM's Clonett user -- no victim
+the ATTACKER's connected account to the VICTIM's Clonet user -- no victim
 interaction needed; the attacker's own browser completes the whole flow
 end to end. Every future chat question (and, worse, every write the
 victim confirms) for that integration would then operate on the

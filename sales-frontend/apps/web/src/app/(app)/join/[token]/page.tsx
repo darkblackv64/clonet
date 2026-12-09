@@ -32,7 +32,7 @@ export default function JoinTeamPage() {
         Join a team
       </h1>
       <p className="mt-2 mb-6 max-w-[560px] text-sm text-[var(--text-secondary)]">
-        You were invited to a team on Clonett. Joining moves your existing
+        You were invited to a team on Clonet. Joining moves your existing
         Projects into the team, and the team&apos;s admins will be able to see
         them. Your connected accounts stay private to you.
       </p>

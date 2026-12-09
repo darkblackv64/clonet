@@ -1,6 +1,6 @@
-# Clonett Landing Page
+# Clonet Landing Page
 
-Marketing site for Clonett, built with **Next.js 14 (App Router) + React 18 + TypeScript + Tailwind CSS**.
+Marketing site for Clonet, built with **Next.js 14 (App Router) + React 18 + TypeScript + Tailwind CSS**.
 
 ## Routes
 

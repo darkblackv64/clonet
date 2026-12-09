@@ -1,7 +1,7 @@
 ### Product Architecture
 
 #### The core loop (proactive, not reactive)
-Clonett doesn't wait for a human to pick a lead. It decides on its own, from the backlog, who's next:
+Clonet doesn't wait for a human to pick a lead. It decides on its own, from the backlog, who's next:
 1.  **Ingest** — pull in the backlog, whatever shape it's in (CRM, spreadsheet, exported list), mapped down to a minimum viable schema.
 2.  **Verify (New)** — pass all ingested leads through an email verification API to strip out dead addresses before they enter the pipeline.
 3.  **Enrich** — find what's missing: company context, role, recent signals, anything that makes outreach specific rather than generic.
@@ -25,13 +25,13 @@ ingest → verify_list → enrich → research_summary → draft_email
   → [INTERRUPT: human approval] → send
 ```
 
-#### Is Clonett a CRM? — Lead vs. Deal
+#### Is Clonet a CRM? — Lead vs. Deal
 
-No, and the data model is the reason why: Clonett owns no pipeline stages, no forecasting, no reporting, and doesn't try to be a system of record. The CRM integrations (HubSpot, Salesforce) only *read* context into a chat; they don't make Clonett a CRM any more than a browser extension that reads your calendar makes it a calendar app.
+No, and the data model is the reason why: Clonet owns no pipeline stages, no forecasting, no reporting, and doesn't try to be a system of record. The CRM integrations (HubSpot, Salesforce) only *read* context into a chat; they don't make Clonet a CRM any more than a browser extension that reads your calendar makes it a calendar app.
 
 The part that *did* risk looking CRM-ish: the pre-pivot product (deal-context chat + CRM integrations) and the pivoted outreach pipeline (backlog leads) are, architecturally, one funnel with two stages — not two competing products:
 
-- **Lead** — the pre-meeting stage. Clonett owns this end to end: verify, enrich, prioritize, draft, approve, send, monitor. Lives in `leads` / `lead_messages`.
+- **Lead** — the pre-meeting stage. Clonet owns this end to end: verify, enrich, prioritize, draft, approve, send, monitor. Lives in `leads` / `lead_messages`.
 - **Deal** — the post-meeting stage. Once a lead converts (a meeting gets booked, a real conversation starts), it becomes a `Deal` and gets the existing CRM-context chat treatment (memory built from HubSpot/Salesforce/Gmail/Slack).
 
 A lead converts via `POST /api/v1/leads/{id}/convert-to-deal`, which creates the `Deal` row and links `leads.deal_id` back to it (status moves to `'converted'`, distinct from `'closed'`, which means the rep manually closed it out as not-a-fit). This keeps the backlog funnel's win rate legible (how many leads became real deals) without merging two differently-shaped entities into one confusing table.

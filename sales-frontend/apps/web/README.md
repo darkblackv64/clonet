@@ -1,6 +1,6 @@
 # apps/web
 
-Next.js 16 (App Router) + React 19 + TypeScript + Tailwind 4, managed with pnpm. Auth is Supabase; all data comes from the Clonett API in `../../../webserver`.
+Next.js 16 (App Router) + React 19 + TypeScript + Tailwind 4, managed with pnpm. Auth is Supabase; all data comes from the Clonet API in `../../../webserver`.
 
 ## Run
 

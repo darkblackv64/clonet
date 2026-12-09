@@ -1,5 +1,5 @@
 -- ============================================================
--- Clonett initial schema
+-- Clonet initial schema
 --
 -- Run this once in your Supabase project (SQL Editor).
 -- It relies on Supabase's built-in `auth.users` table; the app

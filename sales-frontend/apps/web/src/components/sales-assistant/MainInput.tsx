@@ -30,7 +30,7 @@ export const MainInput = forwardRef<MainInputHandle, MainInputProps>(
     {
       onSubmit,
       onFileUpload,
-      placeholder = "Ask Clonett about your sales...",
+      placeholder = "Ask Clonet about your sales...",
     },
     ref
   ) {

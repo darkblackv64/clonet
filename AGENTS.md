@@ -1,12 +1,12 @@
 # AGENTS.md
 
-Read this first if you are an AI coding agent (Claude Code, Codex, Cursor, Copilot, etc.) working in this repo. It covers how Clonett works, the rules the code enforces, and what you may and may not change. Deeper notes, all checked against the code: [docs/15-developer-usage-knowledge.md](docs/15-developer-usage-knowledge.md).
+Read this first if you are an AI coding agent (Claude Code, Codex, Cursor, Copilot, etc.) working in this repo. It covers how Clonet works, the rules the code enforces, and what you may and may not change. Deeper notes, all checked against the code: [docs/15-developer-usage-knowledge.md](docs/15-developer-usage-knowledge.md).
 
 **Legend:** HITL = human-in-the-loop (a person approves before anything happens). SSE = server-sent events (the one-way stream the chat uses). OAuth = the "Log in with X" permission flow. CRM = customer relationship management tool (HubSpot, Salesforce). RLS = Postgres row-level security. PII = personal data about a person. MX = a domain's mail-server DNS record.
 
 ---
 
-## 1. What Clonett is (one paragraph)
+## 1. What Clonet is (one paragraph)
 
 An outreach agent that sits on top of an existing sales backlog. It imports leads, verifies and enriches them, decides who to contact next, drafts the email, and **waits for a person to approve every send and every write to an external tool**. A lead that replies positively becomes a *project* (a deal) with its own chats, team and memory. It is not a CRM, and approval is not a trial phase that gets switched off later. It is the product.
 
@@ -58,7 +58,7 @@ The assistant is built in `agents/orchestrator.py`. It is a top-level agent plus
 | Area | Capability |
 |---|---|
 | Read external tools | Search and read HubSpot, Salesforce, Gmail, Calendar, Drive, Slack, Notion and Stripe (customers, payments). All of these are read-only. |
-| Clonett data | Search the backlog, read a lead's detail, list pending approvals, list own and team projects, refresh a project's memory. |
+| Clonet data | Search the backlog, read a lead's detail, list pending approvals, list own and team projects, refresh a project's memory. |
 | Research | Web research through a sub-agent (`deep_research`, uses Tavily). |
 | Propose writes | Create or update HubSpot and Salesforce records, Notion pages and databases, post to Slack, create, update or delete calendar events, create a Gmail draft, send an email, share the user's own email summaries with a project team. **Each of these is only a proposal until a person approves it.** |
 | Ask to connect | Open the "connect this integration" popup when a tool reports `<Provider> not connected`. |
@@ -89,6 +89,7 @@ The assistant is built in `agents/orchestrator.py`. It is a top-level agent plus
 - **Never commit secrets or real PII.** No `.env` files, no real names, emails or phone numbers in tests, fixtures or docs. Use `example.com`, `example.org`, `example.net` and `555` phone numbers.
 - **Never rename the phrase `<Provider> not connected`** in tool errors. The chat's reconnect popup depends on it.
 - **Never revoke stored credentials on transient errors** (timeouts, 5xx). Only revoke when the grant is gone (401, `invalid_grant`, `token_revoked`).
+- **Never "fix" the lowercase `clonett` provider value** (`'clonett'` in `models.py`, `crm_executors.py`, `context_share.py`, `ConfirmationCard.tsx`). It is an old spelling of the product name, kept on purpose because it is stored in `crm_audit_log.provider`. Renaming it orphans existing approval rows. User-facing text says "Clonet".
 
 ### Always
 

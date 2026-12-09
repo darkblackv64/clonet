@@ -1,7 +1,7 @@
 [project]
 name = "webserver"
 version = "0.1.0"
-description = "Clonett API: sales assistant agent, integrations and lead pipeline"
+description = "Clonet API: sales assistant agent, integrations and lead pipeline"
 license = {text = "MIT"}
 requires-python = ">=3.11"
 dependencies = [

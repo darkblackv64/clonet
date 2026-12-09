@@ -2,27 +2,27 @@
 
 *Status 2026-10-24. Tests the claim "research quality is the product" (docs/01). Not yet run.*
 
-**Legend:** Baseline = the manual workaround a rep would use without Clonett: ChatGPT given the same lead facts. Pair = one lead with two drafts (Clonett's and the baseline's). Rater = a sales rep who judges drafts without knowing which system wrote them. Blind = raters see "draft 1 / draft 2" in random order. Sendable unedited = the rater would send it as written.
+**Legend:** Baseline = the manual workaround a rep would use without Clonet: ChatGPT given the same lead facts. Pair = one lead with two drafts (Clonet's and the baseline's). Rater = a sales rep who judges drafts without knowing which system wrote them. Blind = raters see "draft 1 / draft 2" in random order. Sendable unedited = the rater would send it as written.
 
 ## Question
 
-Do Clonett's drafts beat what a rep gets from ChatGPT with the same inputs, enough to justify a paid product?
+Do Clonet's drafts beat what a rep gets from ChatGPT with the same inputs, enough to justify a paid product?
 
 ## Hypotheses (decide before running, so results can't be bent)
 
 | # | Hypothesis | Counts as proven | Counts as disproven |
 |---|---|---|---|
-| H1 | Clonett's drafts are preferred | Clonett preferred in **at least 60%** of ratings | At or below 50% |
-| H2 | Clonett invents no facts | **0** drafts flagged as stating an unsupported fact | Any flagged draft is investigated; 3 or more fails the test |
-| H3 | Clonett drafts are sendable unedited more often | Higher "sendable" rate than baseline by **15 points or more** | Equal or lower |
+| H1 | Clonet's drafts are preferred | Clonet preferred in **at least 60%** of ratings | At or below 50% |
+| H2 | Clonet invents no facts | **0** drafts flagged as stating an unsupported fact | Any flagged draft is investigated; 3 or more fails the test |
+| H3 | Clonet drafts are sendable unedited more often | Higher "sendable" rate than baseline by **15 points or more** | Equal or lower |
 
 Between 50% and 60% on H1 is "inconclusive", not a win. Do not shade it.
 
 ## Design
 
-1. **Leads:** 20 real leads from the pilot backlog (or a realistic list if the pilot is not ready). Mix: 10 with a company web presence, 10 thin (name + company only). Thin leads are where the docs say Clonett must still work.
-2. **Same inputs for both sides:** the lead's name, company and email, and the research notes Clonett found. The baseline gets exactly that text pasted into ChatGPT with the prompt in the next section. This isolates the *drafting*, not just the research. Run a second pass where the baseline gets **no** research (name and company only) to see how much the research adds.
-3. **Collect Clonett drafts:** run Enrich, then Draft for each lead. Copy the subject and body from the Inbox card. Reject nothing; do not regenerate.
+1. **Leads:** 20 real leads from the pilot backlog (or a realistic list if the pilot is not ready). Mix: 10 with a company web presence, 10 thin (name + company only). Thin leads are where the docs say Clonet must still work.
+2. **Same inputs for both sides:** the lead's name, company and email, and the research notes Clonet found. The baseline gets exactly that text pasted into ChatGPT with the prompt in the next section. This isolates the *drafting*, not just the research. Run a second pass where the baseline gets **no** research (name and company only) to see how much the research adds.
+3. **Collect Clonet drafts:** run Enrich, then Draft for each lead. Copy the subject and body from the Inbox card. Reject nothing; do not regenerate.
 4. **Collect baseline drafts:** one attempt each, no editing, no regenerating.
 5. **Build the blind sheet:**
    ```bash
@@ -44,8 +44,8 @@ For each row, read both drafts and fill in: which is better overall (1 or 2); wh
 ## Reading the result
 
 - 100 ratings from 5 raters on 20 leads are **not independent** (same leads, same raters). Treat the percentages as indicative. If H1 lands between 55% and 65%, rerun on 20 different leads before deciding.
-- Report per-segment (web-rich vs thin leads). A win only on rich leads means Clonett fails its stated floor.
-- Report the research-ablation pass separately. If baseline-with-no-research is close to Clonett, the research step is not earning its cost.
+- Report per-segment (web-rich vs thin leads). A win only on rich leads means Clonet fails its stated floor.
+- Report the research-ablation pass separately. If baseline-with-no-research is close to Clonet, the research step is not earning its cost.
 - Read every flagged-fact draft in full and record the pattern, not just the count.
 
 ## Decision table

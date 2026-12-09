@@ -1,6 +1,6 @@
-# Clonett
+# Clonet
 
-A proactive outreach agent for business developers. Clonett sits on top of a sales backlog you already have (a CSV, a CRM export), decides who to contact next, researches them, drafts the email, and **waits for a human to approve every send**. It is not a CRM.
+A proactive outreach agent for business developers. Clonet sits on top of a sales backlog you already have (a CSV, a CRM export), decides who to contact next, researches them, drafts the email, and **waits for a human to approve every send**. It is not a CRM.
 
 > **Status:** pre-release, built for a first pilot. Expect rough edges. See [ROADMAP.md](ROADMAP.md) for what is known to be missing.
 
@@ -27,11 +27,11 @@ All data shown is invented (`example.com` addresses). You can run this exact vie
 
 ![Backlog](docs/screenshots/03-backlog.png)
 
-**2. Lead detail: research, draft, and the approval gate.** Clonett researched the lead and drafted the email. The yellow card is the gate: nothing is sent until a person clicks **Confirm** (or edits, or cancels). This is the core design rule of the product.
+**2. Lead detail: research, draft, and the approval gate.** Clonet researched the lead and drafted the email. The yellow card is the gate: nothing is sent until a person clicks **Confirm** (or edits, or cancels). This is the core design rule of the product.
 
 ![Lead detail with approval card](docs/screenshots/04-lead-draft-approval.png)
 
-**3. Inbox: everything that needs a human decision.** Pending sends sit here, and so do replies that read like a "no". Clonett pauses those leads instead of guessing: *Stop contacting* blocks them for good, *Keep going* turns them into a project.
+**3. Inbox: everything that needs a human decision.** Pending sends sit here, and so do replies that read like a "no". Clonet pauses those leads instead of guessing: *Stop contacting* blocks them for good, *Keep going* turns them into a project.
 
 ![Inbox](docs/screenshots/05-inbox.png)
 

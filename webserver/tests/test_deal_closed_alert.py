@@ -1,8 +1,8 @@
 """Tests for services.deal_closed_alert -- proactive "this project already
 looks closed in the CRM" Slack DMs.
 
-Same authorization reasoning as deal_staleness: a direct DM from Clonett to
-the user who connected it is Clonett informing its own user, not acting on
+Same authorization reasoning as deal_staleness: a direct DM from Clonet to
+the user who connected it is Clonet informing its own user, not acting on
 their behalf towards anyone else, so it bypasses crm_proposals.
 """
 

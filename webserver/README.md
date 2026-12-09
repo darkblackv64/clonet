@@ -1,4 +1,4 @@
-# Clonett webserver (API)
+# Clonet webserver (API)
 
 FastAPI server connecting the frontend with the deep research agent.
 

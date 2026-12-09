@@ -18,7 +18,7 @@ export function AssistantTextBubble({ content, isStreaming }: AssistantTextBubbl
   return (
     <div className="flex flex-col items-start gap-1 pl-2">
       <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
-        Clonett
+        Clonet
       </span>
       <div className="max-w-[85%] text-sm text-[var(--text-primary)]">
         <MarkdownContent content={content} />

@@ -2,7 +2,7 @@
 quiet" Slack DMs.
 
 Deliberately the one proactive channel that bypasses crm_proposals: a
-direct DM from Clonett to the user who connected it is Clonett informing
+direct DM from Clonet to the user who connected it is Clonet informing
 its own user, not acting on their behalf towards anyone else, so there's
 nothing to approve.
 """

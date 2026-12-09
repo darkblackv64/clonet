@@ -2,11 +2,11 @@
 
 *Status 2026-10-24. Applies to the first real-send pilot. Decision behind it: for the pilot, **sending from a secondary-domain mailbox is a required onboarding step** (Option B). Product enforcement (warn or block on primary domains) is deferred until there are more users.*
 
-**Legend:** Primary domain = the company's real website/email domain (e.g. `company.com`). Secondary domain = a separate look-alike domain bought only for outreach (e.g. `trycompany.com`). SPF / DKIM / DMARC = three DNS records that prove an email really comes from your domain; without them mail lands in spam. Warm-up = sending a few emails a day and increasing slowly so mailbox providers learn the sender is legitimate. Cap = the daily send limit built into Clonett.
+**Legend:** Primary domain = the company's real website/email domain (e.g. `company.com`). Secondary domain = a separate look-alike domain bought only for outreach (e.g. `trycompany.com`). SPF / DKIM / DMARC = three DNS records that prove an email really comes from your domain; without them mail lands in spam. Warm-up = sending a few emails a day and increasing slowly so mailbox providers learn the sender is legitimate. Cap = the daily send limit built into Clonet.
 
 ## Why this exists
 
-Clonett sends from whichever Gmail account the rep connects. One spam complaint wave on a primary domain can hurt every email the company sends, including customer invoices. A secondary domain contains that damage. Today nothing in the product enforces this, so the checklist does.
+Clonet sends from whichever Gmail account the rep connects. One spam complaint wave on a primary domain can hurt every email the company sends, including customer invoices. A secondary domain contains that damage. Today nothing in the product enforces this, so the checklist does.
 
 ## Before the pilot starts (owner: whoever runs the pilot)
 
@@ -33,7 +33,7 @@ Do not connect the rep's primary mailbox. If the rep already connected it, disco
 
 - Every email is approved by a human. There is no bypass.
 - Never raise the cap in the same week you see a complaint or bounce spike.
-- If a lead replies "stop" or "unsubscribe", mark it **do-not-contact** the same day. Clonett also blocks any pending send to that lead.
+- If a lead replies "stop" or "unsubscribe", mark it **do-not-contact** the same day. Clonet also blocks any pending send to that lead.
 - Follow-ups are drafted after 3 days of silence, at most 2 per lead. They still need approval.
 - No link in the first email. Links in cold email reduce deliverability.
 
@@ -59,7 +59,7 @@ If a rep approves almost every draft with no edit, the human gate protects nothi
 | Replies by type (interested, meeting, no, out of office) | Is the reply classifier right? Spot-check 10. |
 | Meetings booked | The only outcome that matters |
 | Drafts approved / edited / rejected | Approval fatigue and draft quality |
-| Minutes the rep spent per approved email | Is Clonett actually saving time? |
+| Minutes the rep spent per approved email | Is Clonet actually saving time? |
 
 ## Open decision (revisit after the pilot)
 

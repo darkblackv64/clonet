@@ -92,7 +92,7 @@ async def _run_deal_staleness_job() -> None:
     """Proactively DM users (via Slack) about projects that have gone
     quiet -- see services.deal_staleness for why this is the one
     proactive channel that doesn't go through the CRM write approval
-    gate (it's Clonett informing its own user, not acting on their behalf
+    gate (it's Clonet informing its own user, not acting on their behalf
     towards anyone else). Never raises, same resilience shape as the
     reply-sync job above.
     """
@@ -198,7 +198,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title='Clonett OS',
+    title='Clonet API',
     description='API for the orchestrator agent',
     version='1.1.2',
     lifespan=lifespan,

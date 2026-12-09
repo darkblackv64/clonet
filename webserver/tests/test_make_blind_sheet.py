@@ -1,4 +1,4 @@
-"""The blind-test sheet builder must hide which draft is Clonett's and stay reproducible."""
+"""The blind-test sheet builder must hide which draft is Clonet's and stay reproducible."""
 
 import csv
 import importlib.util

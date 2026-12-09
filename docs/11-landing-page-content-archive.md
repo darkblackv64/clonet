@@ -8,7 +8,7 @@ changing the copy, not a design document.*
 
 ## Header / nav
 
-- Logo: "Clonett"
+- Logo: "Clonet"
 - Nav: Integrations, Pricing, Sign in (hidden), "Book a demo" CTA
 
 ## Hero
@@ -16,7 +16,7 @@ changing the copy, not a design document.*
 **H1:** Make your revenue team move as one
 
 **Subhead:**
-> Clonett keeps one shared truth for every deal and runs the next steps across your tools.
+> Clonet keeps one shared truth for every deal and runs the next steps across your tools.
 > So SDRs, AEs, and CS never lose context, and your CRM stays accurate without busywork.
 
 **Social proof line:** 20+ revenue leaders in the private beta · Next batch: May 2026 *(unverified claim; removed from the live page 2026-12-09)*
@@ -43,7 +43,7 @@ changing the copy, not a design document.*
 
 ## Tagline
 
-> Notetakers record meetings. Clonett coordinates the team.
+> Notetakers record meetings. Clonet coordinates the team.
 > From meeting to execution — automatically.
 
 ## Workflow (Before / During / After the meeting)
@@ -56,7 +56,7 @@ changing the copy, not a design document.*
 - For team meetings, shows what changed since the last review
 
 **During the meeting: Aligned, Automatically.**
-- Ask Clonett: "What did we promise?" "What's the real blocker?"
+- Ask Clonet: "What did we promise?" "What's the real blocker?"
 - Captures decisions + commitments (not notes)
 - Turns vague talk into clear owners and exact deadlines
 - Flags changes that impact forecast (stage, amount, close date)
@@ -73,7 +73,7 @@ changing the copy, not a design document.*
 ## Meetings (Two streams, one Deal Truth)
 
 **Heading:** Two meeting streams. One shared Deal Truth.
-**Subhead:** Clonett learns from customer and team meetings, keeps everyone aligned, and runs the next steps.
+**Subhead:** Clonet learns from customer and team meetings, keeps everyone aligned, and runs the next steps.
 
 **Customer meetings (with prospects & customers):**
 - Captures commitments, risks, and next steps
@@ -88,20 +88,20 @@ changing the copy, not a design document.*
 ## Roles intro
 
 **Heading:** Built for every revenue role
-**Subhead:** SDRs, BDRs, AEs, CS, managers, and founders all use the same Clonett—so everyone works from the same deal truth. Examples by role: (image grid: HoS, SDR, CS, HoR)
+**Subhead:** SDRs, BDRs, AEs, CS, managers, and founders all use the same Clonet—so everyone works from the same deal truth. Examples by role: (image grid: HoS, SDR, CS, HoR)
 
 ## Features two — grid 1
 
 **Feature Rich.** Ask or Act (Agent Mode).
-> Ask questions or tell Clonett to run the next steps across your tools—powered by calls, meetings, and your revenue stack.
+> Ask questions or tell Clonet to run the next steps across your tools—powered by calls, meetings, and your revenue stack.
 
 **Reliable Responses.** One Deal Truth, not scattered notes.
-> Clonett answers from real sources and keeps one shared Deal Truth—so everyone sees the same reality and the CRM stays accurate.
+> Clonet answers from real sources and keeps one shared Deal Truth—so everyone sees the same reality and the CRM stays accurate.
 
 ## Features two — grid 2
 
 **Customizable.** Fits your revenue motion.
-> Match Clonett to your process.
+> Match Clonet to your process.
 - Stages + fields (HubSpot/Salesforce)
 - Handoffs (SDR → AE → CS)
 - Slack update rules
@@ -148,15 +148,15 @@ Billing toggle: Monthly / Yearly (SAVE 25%)
 
 ## Integrations
 
-**Heading:** Connect Clonett to all your revenue tools
-**Subhead:** Clonett connects across your stack and keeps your team's context in sync.
+**Heading:** Connect Clonet to all your revenue tools
+**Subhead:** Clonet connects across your stack and keeps your team's context in sync.
 (Logo grid: Google Calendar, HubSpot, Notion, Gmail, Google Drive, Salesforce, Slack, Stripe)
 
 ## Security
 
 **Heading:** Enterprise-grade privacy, reliability, and security – at scale
 
-**Safe agent mode (with guardrails)** — Actions never "go rogue". You control what Clonett can do.
+**Safe agent mode (with guardrails)** — Actions never "go rogue". You control what Clonet can do.
 - Draft vs Auto-run
 - Approval required for CRM + email sends
 - Allowed apps + allowed actions (whitelist)

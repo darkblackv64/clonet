@@ -13,7 +13,7 @@ export default function HomePage() {
           <div className="flex items-center gap-10">
             <a href="/" className="inline-flex items-center gap-2 sm:gap-2.5 no-underline text-[var(--text)] text-[22px] sm:text-2xl lg:text-3xl font-medium">
               <Image src="/images/logo_dark.png" alt="" width={40} height={40} className="block w-7 h-7 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
-              <span>Clonett</span>
+              <span>Clonet</span>
             </a>
             <div className="nav-links flex items-center gap-8">
               <a href="#integrations" className="text-[var(--text-muted)] no-underline text-[20px] font-normal hover:text-[var(--text)]">Integrations</a>
@@ -47,7 +47,7 @@ export default function HomePage() {
             </h1>
             <div className="mb-10">
               <p className="m-0 hero-sub text-[26px] font-normal leading-snug">
-                Clonett keeps one shared truth for every deal and runs the next steps across your tools.
+                Clonet keeps one shared truth for every deal and runs the next steps across your tools.
               </p>
               <p className="m-0 mt-1 hero-sub text-[26px] font-normal leading-snug">
                 So SDRs, AEs, and CS never lose context, and your CRM stays accurate without busywork.
@@ -123,7 +123,7 @@ export default function HomePage() {
         {/* COMMENTED OUT: Tagline + Workflow + Meetings sections (kept for later) -- Tagline
         <section className="tagline-section w-full">
           <div className="py-15 border-b border-[#373737]">
-            <p className="m-0 font-normal text-[var(--text)] text-center text-[38px] leading-tight mb-1">Notetakers record meetings. Clonett coordinates the team.</p>
+            <p className="m-0 font-normal text-[var(--text)] text-center text-[38px] leading-tight mb-1">Notetakers record meetings. Clonet coordinates the team.</p>
             <p className="m-0 font-normal text-[var(--text)] text-center text-[56px] leading-tight">From meeting to execution — automatically.</p>
           </div>
         </section>
@@ -152,7 +152,7 @@ export default function HomePage() {
             <div className="flex-[0_0_50%] w-1/2 max-w-[50%] min-w-0 flex flex-col justify-center py-12 px-[var(--gutter)]">
               <h3 className="m-0 mb-6 text-[32px] font-normal text-[var(--text)] leading-tight text-left">During the meeting: Aligned, Automatically.</h3>
               <ul className="m-0 pl-5 w-full max-w-[520px] text-[19px] font-normal text-[var(--text)] leading-relaxed list-disc text-left">
-                <li className="mb-2">Ask Clonett: &quot;What did we promise?&quot; &quot;What&apos;s the real blocker?&quot;</li>
+                <li className="mb-2">Ask Clonet: &quot;What did we promise?&quot; &quot;What&apos;s the real blocker?&quot;</li>
                 <li className="mb-2">Captures decisions + commitments (not notes)</li>
                 <li className="mb-2">Turns vague talk into clear owners and exact deadlines</li>
                 <li className="mb-2">Flags changes that impact forecast (stage, amount, close date)</li>
@@ -195,7 +195,7 @@ export default function HomePage() {
               <span className="text-[56px] leading-tight block">One shared Deal Truth.</span>
             </h2>
             <p className="m-0 text-[22px] font-normal text-[var(--text-muted)] leading-normal text-center">
-              Clonett learns from customer and team meetings, keeps everyone aligned, and runs the next steps.
+              Clonet learns from customer and team meetings, keeps everyone aligned, and runs the next steps.
             </p>
           </div>
           <div className="flex w-full items-stretch relative meetings-section__row">
@@ -235,7 +235,7 @@ export default function HomePage() {
         <section className="w-full roles-intro">
           <div className="py-15 px-[var(--gutter)]">
             <h2 className="m-0 mb-2 text-[56px] font-normal text-[var(--text)] leading-tight text-left">Built for every revenue role</h2>
-            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">SDRs, BDRs, AEs, CS, managers, and founders all use the same Clonett—so everyone works from the same deal truth. Examples by role:</p>
+            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">SDRs, BDRs, AEs, CS, managers, and founders all use the same Clonet—so everyone works from the same deal truth. Examples by role:</p>
           </div>
           <div className="grid grid-cols-2 w-full roles-intro__row">
             <div className="roles-intro__cell border-l border-line box-border overflow-hidden" style={{ aspectRatio: '367/379' }}>
@@ -260,12 +260,12 @@ export default function HomePage() {
           <div className="px-[var(--gutter)] min-w-0">
             <h2 className="m-0 mb-2 text-[56px] font-normal text-[var(--text)] leading-tight text-left">Feature Rich.</h2>
             <p className="m-0 mb-3 text-[22px] font-normal text-[var(--text)] leading-snug">Ask or Act (Agent Mode).</p>
-            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">Ask questions or tell Clonett to run the next steps across your tools—powered by calls, meetings, and your revenue stack.</p>
+            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">Ask questions or tell Clonet to run the next steps across your tools—powered by calls, meetings, and your revenue stack.</p>
           </div>
           <div className="px-[var(--gutter)] min-w-0">
             <h2 className="m-0 mb-2 text-[56px] font-normal text-[var(--text)] leading-tight text-left">Reliable Responses.</h2>
             <p className="m-0 mb-3 text-[22px] font-normal text-[var(--text)] leading-snug">One Deal Truth, not scattered notes.</p>
-            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">Clonett answers from real sources and keeps one shared Deal Truth—so everyone sees the same reality and the CRM stays accurate.</p>
+            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">Clonet answers from real sources and keeps one shared Deal Truth—so everyone sees the same reality and the CRM stays accurate.</p>
           </div>
           <div className="min-w-0">
             <Image src="/images/feature.webp" alt="" width={600} height={400} loading="lazy" className="w-full h-auto object-contain object-left-top" />
@@ -280,7 +280,7 @@ export default function HomePage() {
           <div className="px-[var(--gutter)] min-w-0">
             <h2 className="m-0 mb-2 text-[56px] font-normal text-[var(--text)] leading-tight text-left">Customizable.</h2>
             <p className="m-0 mb-3 text-[22px] font-normal text-[var(--text)] leading-snug">Fits your revenue motion.</p>
-            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">Match Clonett to your process.</p>
+            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">Match Clonet to your process.</p>
             <ul className="mt-2 mb-0 pl-5 text-[20px] font-normal text-[var(--text-muted)] leading-tight list-disc [&>li]:mb-0.5 last:[&>li]:mb-0">
               <li>Stages + fields (HubSpot/Salesforce)</li>
               <li>Handoffs (SDR → AE → CS)</li>
@@ -311,8 +311,8 @@ export default function HomePage() {
         {/* Integrations */}
         <section className="integrations-section flex items-center justify-between gap-8 w-full" id="integrations">
           <div className="flex-[0_0_auto] max-w-[520px] min-w-0 py-15 pl-[var(--gutter)]">
-            <h2 className="m-0 mb-2 text-[56px] font-normal text-[var(--text)] leading-tight text-left">Connect Clonett to all your revenue tools</h2>
-            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">Clonett connects across your stack and keeps your team&apos;s context in sync.</p>
+            <h2 className="m-0 mb-2 text-[56px] font-normal text-[var(--text)] leading-tight text-left">Connect Clonet to all your revenue tools</h2>
+            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">Clonet connects across your stack and keeps your team&apos;s context in sync.</p>
           </div>
           <div className="flex-1 min-w-0 p-0">
             <Image src="/images/integrations.webp" alt="Integrations" width={800} height={400} loading="lazy" className="w-full h-auto object-contain object-right" />
@@ -324,19 +324,19 @@ export default function HomePage() {
         {/* Proactive intelligence */}
         <section className="w-full pt-15 proactive-section">
           <div className="pb-15 text-center">
-            <h2 className="m-0 mb-2 text-[56px] font-normal text-[var(--text)] leading-tight">Clonett works even when you&apos;re not looking</h2>
-            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal">Proactive by default — Clonett reaches out when something needs your attention, so nothing slips between check-ins.</p>
+            <h2 className="m-0 mb-2 text-[56px] font-normal text-[var(--text)] leading-tight">Clonet works even when you&apos;re not looking</h2>
+            <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal">Proactive by default — Clonet reaches out when something needs your attention, so nothing slips between check-ins.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-15">
             <div className="flex flex-col items-start px-[var(--gutter)]">
               <div className="security-block__icon flex-shrink-0 w-9 h-9 border border-line rounded-md bg-[rgba(26,26,24,0.04)] relative mb-4" aria-hidden />
               <h3 className="m-0 mb-1.5 text-[19px] font-semibold text-[var(--text)] leading-snug text-left">Proactive deal intelligence</h3>
-              <p className="m-0 text-[17px] font-normal text-[var(--text-muted)] leading-normal text-left">Clonett watches your pipeline and messages you in Slack when something needs attention — a deal&apos;s gone quiet, or a deal you&apos;re still working already shows Closed Won/Lost in the CRM.</p>
+              <p className="m-0 text-[17px] font-normal text-[var(--text-muted)] leading-normal text-left">Clonet watches your pipeline and messages you in Slack when something needs attention — a deal&apos;s gone quiet, or a deal you&apos;re still working already shows Closed Won/Lost in the CRM.</p>
             </div>
             <div className="flex flex-col items-start px-[var(--gutter)]">
               <div className="security-block__icon flex-shrink-0 w-9 h-9 border border-line rounded-md bg-[rgba(26,26,24,0.04)] relative mb-4" aria-hidden />
               <h3 className="m-0 mb-1.5 text-[19px] font-semibold text-[var(--text)] leading-snug text-left">Timezone-aware scheduling</h3>
-              <p className="m-0 text-[17px] font-normal text-[var(--text-muted)] leading-normal text-left">Booking a meeting with a lead in a different timezone, Clonett proposes times that work for both sides — and says so explicitly, rather than guessing.</p>
+              <p className="m-0 text-[17px] font-normal text-[var(--text-muted)] leading-normal text-left">Booking a meeting with a lead in a different timezone, Clonet proposes times that work for both sides — and says so explicitly, rather than guessing.</p>
             </div>
             <div className="flex flex-col items-start px-[var(--gutter)]">
               <div className="security-block__icon flex-shrink-0 w-9 h-9 border border-line rounded-md bg-[rgba(26,26,24,0.04)] relative mb-4" aria-hidden />
@@ -360,7 +360,7 @@ export default function HomePage() {
                 <div className="security-block__icon flex-shrink-0 w-9 h-9 border border-line rounded-md bg-[rgba(26,26,24,0.04)] relative" aria-hidden />
                 <div className="flex-1 min-w-0">
                   <h3 className="m-0 mb-1.5 text-[19px] font-semibold text-[var(--text)] leading-snug">Safe agent mode (with guardrails)</h3>
-                  <p className="m-0 mb-2 text-[17px] font-normal text-[var(--text-muted)] leading-normal">Actions never &quot;go rogue&quot;. You control what Clonett can do.</p>
+                  <p className="m-0 mb-2 text-[17px] font-normal text-[var(--text-muted)] leading-normal">Actions never &quot;go rogue&quot;. You control what Clonet can do.</p>
                   <ul className="mt-2 mb-0 pl-4 text-[16px] font-normal text-[var(--text-muted)] leading-normal list-disc [&>li]:mb-0.5">
                     <li>Draft vs Auto-run</li>
                     <li>Approval required for CRM + email sends</li>
@@ -418,7 +418,7 @@ export default function HomePage() {
           <div className="flex-[0_0_auto] min-w-0">
             <a href="/" className="inline-flex items-center gap-2 no-underline text-[var(--text)] text-[22px] font-medium mb-2 hover:opacity-90">
               <Image src="/images/logo_dark.png" alt="" width={28} height={28} className="block" />
-              <span>Clonett</span>
+              <span>Clonet</span>
             </a>
             <p className="m-0 mb-6 text-[17px] font-normal text-[var(--text-muted)] leading-snug">Revenue collaborative intelligence</p>
             <div className="flex items-center gap-5">

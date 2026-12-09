@@ -267,13 +267,13 @@ class SlackAuthManager:
         return creds is not None and creds.valid
 
     def find_user_id_by_team(self, team_id: str) -> Optional[str]:
-        """Return the Clonett user_id that connected the given Slack team.
+        """Return the Clonet user_id that connected the given Slack team.
 
         Used by the Socket Mode @mention listener: an incoming event only
-        carries the Slack team_id, so the Clonett user whose agent should
+        carries the Slack team_id, so the Clonet user whose agent should
         answer has to be resolved from it. Single-tenant-per-workspace
         model -- any human in that Slack workspace who @mentions the bot
-        acts as that Clonett user's agent, not mapped per Slack user.
+        acts as that Clonet user's agent, not mapped per Slack user.
         Only scans the in-memory cache (populated by `hydrate_from_db` at
         startup plus any connects since), not the DB, matching every
         other lookup on this manager.

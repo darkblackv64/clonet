@@ -1,5 +1,5 @@
 """Slack Socket Mode listener: lets a human @mention the bot in Slack and
-get a real Clonett agent answer back -- no public URL needed at all, unlike
+get a real Clonet agent answer back -- no public URL needed at all, unlike
 the Events API (a persistent WebSocket connection FROM this backend TO
 Slack instead). Started once from `main.py`'s lifespan. Once a thread is
 started with an @mention, plain follow-up replies in that same thread
@@ -11,7 +11,7 @@ building any new agent/session/confirmation logic: it already resolves/
 creates a `ChatSession`, invokes the orchestrator under the right
 `AgentRequestContext`, includes the lazy-placeholder retry, persists
 messages, and surfaces any pending CRM-write confirmation (which still
-has to be confirmed in the Clonett web app -- there is no Slack-native
+has to be confirmed in the Clonet web app -- there is no Slack-native
 confirm button in this version, a stated limitation, not a gap).
 """
 
@@ -41,7 +41,7 @@ log = logging.getLogger(__name__)
 _MENTION_PATTERN = re.compile(r'^\s*<@[A-Z0-9]+>\s*')
 _MENTION_ANYWHERE_PATTERN = re.compile(r'<@[A-Z0-9]+>')
 
-# (channel_id, thread_ts) -> Clonett session_id, for conversational
+# (channel_id, thread_ts) -> Clonet session_id, for conversational
 # continuity across a Slack thread. In-memory only -- resets on backend
 # restart. Known MVP limitation: a thread's chat memory resets too after a
 # restart (the agent can still re-derive context via its own CRM/backlog
@@ -60,7 +60,7 @@ def _get_orchestrator():
 
 def _is_the_connected_person(event: dict, user_id_str: str) -> bool:
     """True only when the Slack message was written by the person who connected
-    Slack to Clonett. The bot answers with THAT person's tools (their mail,
+    Slack to Clonet. The bot answers with THAT person's tools (their mail,
     their CRM), so anyone else in the workspace must not be able to drive it:
     a teammate could otherwise ask it about the connector's private inbox and
     get the answer posted in the channel. Fails closed when the connecting
@@ -71,13 +71,13 @@ def _is_the_connected_person(event: dict, user_id_str: str) -> bool:
 
 
 _NOT_YOURS_REPLY = (
-    "I'm connected to someone else's Clonett account, so I can only answer them here. "
-    'Open Clonett to use your own assistant.'
+    "I'm connected to someone else's Clonet account, so I can only answer them here. "
+    'Open Clonet to use your own assistant.'
 )
 
 
 async def _handle_app_mention(event: dict) -> None:
-    """Resolve the Clonett user, run the real chat pipeline, reply in-thread."""
+    """Resolve the Clonet user, run the real chat pipeline, reply in-thread."""
     if event.get('bot_id'):
         return  # defensive; app_mention shouldn't naturally self-trigger
     team_id = event.get('team')
@@ -90,7 +90,7 @@ async def _handle_app_mention(event: dict) -> None:
     if user_id_str is None:
         log.warning(
             'Received an app_mention for Slack team %s with no connected '
-            'Clonett user; dropping', team_id,
+            'Clonet user; dropping', team_id,
         )
         return
 
@@ -134,7 +134,7 @@ async def _handle_app_mention(event: dict) -> None:
 
 
 async def _maybe_handle_thread_reply(event: dict) -> None:
-    """A plain message (no @mention) inside a thread Clonett already
+    """A plain message (no @mention) inside a thread Clonet already
     started via an app_mention -- lets a human keep talking in the same
     thread without re-mentioning the bot every turn.
 

@@ -1,10 +1,10 @@
 """Proactive "this project has gone quiet" notifications.
 
-Every external write Clonett makes on the user's behalf (an email to a
+Every external write Clonet makes on the user's behalf (an email to a
 lead, a CRM update, a message posted to a shared Slack channel) goes
 through the human-approval gate in services.crm_proposals -- that's the
-whole point of the approval queue. A direct Slack DM from Clonett to the
-very user who connected it is a different kind of thing: it's Clonett
+whole point of the approval queue. A direct Slack DM from Clonet to the
+very user who connected it is a different kind of thing: it's Clonet
 informing its own user, not acting on their behalf towards anyone else,
 so there's nothing to approve -- the user can simply ignore it. This is
 the one proactive channel in the app that deliberately bypasses

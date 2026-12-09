@@ -40,7 +40,7 @@ export const ChatLanding = forwardRef<MainInputHandle, ChatLandingProps>(
             ref={ref}
             onSubmit={onSubmit}
             onFileUpload={onFileUpload}
-            placeholder="Ask Clonett about your sales..."
+            placeholder="Ask Clonet about your sales..."
           />
         </div>
 

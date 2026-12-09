@@ -10,7 +10,7 @@ const dmSans = DM_Sans({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://clonet.com';
-const title = 'Clonett';
+const title = 'Clonet';
 const description = 'Revenue collaborative intelligence';
 
 export const viewport: Viewport = {

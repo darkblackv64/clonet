@@ -180,7 +180,7 @@ def _fmt_clonett(action: str, p: dict[str, Any]) -> str:
         who = f' about {p["company"]}' if p.get('company') else ''
         return (f'Share {n} email summar{"y" if n == 1 else "ies"}{who} with the project team '
                 '(summaries only, never the emails themselves)')
-    return f'clonett {action}'
+    return f'Clonet {action}'
 
 
 _SUMMARY_BUILDERS = {

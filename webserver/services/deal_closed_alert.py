@@ -1,17 +1,17 @@
 """Proactive "this project already looks closed in the CRM" notification.
 
 Mirrors services.deal_staleness in shape and in its authorization
-reasoning: a direct Slack DM from Clonett to the very user who connected it
-is Clonett informing its own user, not acting on their behalf towards
+reasoning: a direct Slack DM from Clonet to the very user who connected it
+is Clonet informing its own user, not acting on their behalf towards
 anyone else, so it deliberately bypasses the crm_proposals approval gate
 -- see deal_staleness's module docstring for the fuller argument.
 
 What this catches that deal_staleness doesn't: a Project the rep still
-treats as open in Clonett can already be Closed Won/Lost in the real CRM
--- closed by someone else, through a channel Clonett never saw, or just
+treats as open in Clonet can already be Closed Won/Lost in the real CRM
+-- closed by someone else, through a channel Clonet never saw, or just
 not noticed. Deal Memory (services.deal_memory) only reflects the CRM as
 of its last refresh (first chat message or a manual click), so a deal
-nobody has opened in Clonett for weeks is exactly the one most likely to
+nobody has opened in Clonet for weeks is exactly the one most likely to
 have a stale, wrong "still open" picture. This re-fetches HubSpot/
 Salesforce live on a timer instead of trusting cached memory.
 """

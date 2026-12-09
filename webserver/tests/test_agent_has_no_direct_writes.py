@@ -20,7 +20,7 @@ from agents import orchestrator  # noqa: E402
 from agents.proposal_tools import PROPOSAL_TOOL_NAMES  # noqa: E402
 from agents.proposal_tools import PROPOSAL_TOOLS  # noqa: E402
 
-# Verbs that mean "change something outside Clonett". Matched on the
+# Verbs that mean "change something outside Clonet". Matched on the
 # underscore-separated words of the tool name.
 _WRITE_VERBS = re.compile(
     r'(^|_)(create|update|delete|send|post|append|archive|remove|modify|upload|'

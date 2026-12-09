@@ -1,6 +1,6 @@
 # Code of Conduct
 
-We want Clonett to be a place where people can do good work without being harassed.
+We want Clonet to be a place where people can do good work without being harassed.
 
 **Expected:** be respectful and direct; assume good intent; give specific, kind feedback on code, not people; accept review gracefully.
 

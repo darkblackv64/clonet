@@ -19,7 +19,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 // A random one of these is picked per message, the same way Claude Code's
 // own CLI spinner does — replaces a static "Thinking…"/"Responding…" with
 // something that actually has some personality, mixing generic creative
-// words with a few tied to what Clonett is actually doing (working a lead,
+// words with a few tied to what Clonet is actually doing (working a lead,
 // drafting outreach).
 const THINKING_WORDS = [
   "Thinking",

@@ -148,7 +148,7 @@ export function IntegrationConnectPopup({
             <p className="mb-5 text-[13px] text-[var(--text-secondary)]">
               {phase === "waiting"
                 ? `Finish connecting in the window that opened — this'll pick up automatically.`
-                : `Clonett needs access to your ${info.label} account to do that.`}
+                : `Clonet needs access to your ${info.label} account to do that.`}
             </p>
             <button
               type="button"

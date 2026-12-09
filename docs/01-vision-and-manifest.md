@@ -1,10 +1,10 @@
-### Clonett Manifest
+### Clonet Manifest
 *2026-10-10*
 
 #### Vision
 Every business developer sits on top of a backlog they'll never fully work through. Somewhere in that list is the next meeting — but finding it costs an hour of research, drafting, and remembering who's owed a follow-up before a single email goes out.
 
-Clonett exists to close that gap. Not by becoming another place to store data, but by doing the work that stands between a backlog and a booked meeting: deciding who's next, finding out what's true about them, writing to them like a person did, and never letting a follow-up slip. The BDR's job becomes showing up to the meeting — not everything it took to get there.
+Clonet exists to close that gap. Not by becoming another place to store data, but by doing the work that stands between a backlog and a booked meeting: deciding who's next, finding out what's true about them, writing to them like a person did, and never letting a follow-up slip. The BDR's job becomes showing up to the meeting — not everything it took to get there.
 
 #### The Problem
 A business developer's backlog is enormous by design — hundreds of names that could become customers, sitting in a spreadsheet, a CRM, or an export nobody's touched in weeks. Getting from that list to a booked meeting means, for every single lead:
@@ -15,13 +15,13 @@ A business developer's backlog is enormous by design — hundreds of names that 
 
 None of this is the actual job. The job is the meeting. Everything above is friction standing between the BDR and the thing they're measured on — and it's the same friction, repeated hundreds of times a week, that eats the hours a BDR should be spending in conversations, not in spreadsheets.
 
-#### What Clonett Is (and Isn't)
-Clonett is not a CRM, and it isn't trying to become one. It doesn't want to be the system of record, and it doesn't care where the backlog lives — a CRM, a spreadsheet, an exported list. It sits on top of whatever's already there.
+#### What Clonet Is (and Isn't)
+Clonet is not a CRM, and it isn't trying to become one. It doesn't want to be the system of record, and it doesn't care where the backlog lives — a CRM, a spreadsheet, an exported list. It sits on top of whatever's already there.
 
-Clonett is the layer that turns a backlog into outreach: it proactively decides who to work on next, researches them, drafts the email, and keeps follow-ups moving — all surfaced to the human for approval before anything goes out. The BDR doesn't manage the queue. Clonett manages the queue and hands the BDR the decision.
+Clonet is the layer that turns a backlog into outreach: it proactively decides who to work on next, researches them, drafts the email, and keeps follow-ups moving — all surfaced to the human for approval before anything goes out. The BDR doesn't manage the queue. Clonet manages the queue and hands the BDR the decision.
 
 #### How It Works
-Clonett runs a proactive loop for every lead in the backlog:
+Clonet runs a proactive loop for every lead in the backlog:
 1.  **Ingest** — pull in the backlog, whatever shape it's in, mapped down to a minimum of name, company, and a way to reach them.
 2.  **Verify (New)** — pass all ingested leads through an email verification API (e.g., ZeroBounce) to strip out dead addresses before they hit the sending inbox.
 3.  **Enrich** — go find what's missing: company context, role, recent signals, anything that makes the outreach specific instead of generic.
@@ -34,7 +34,7 @@ The system does the finding, the researching, and the writing. The human makes t
 
 #### Principles
 *   **The human is the permanent gate.** Every send that could touch someone's inbox — and someone's reputation — goes through human approval. We do not offer full autonomy, positioning this human-in-the-loop design as a premium safety feature against robotic spam and domain blacklisting.
-*   **Research quality is the product.** A generic-sounding email is a broken product, no matter how well the rest of the pipeline works. This is where most tools like this fail, and it's the bar Clonett is held to.
+*   **Research quality is the product.** A generic-sounding email is a broken product, no matter how well the rest of the pipeline works. This is where most tools like this fail, and it's the bar Clonet is held to.
 *   **Boring problems first.** Tracking who's owed a follow-up isn't glamorous, but it's the thing BDRs feel the most pain on daily — solve it reliably before chasing anything flashier.
 
 #### MVP

@@ -1,4 +1,4 @@
-"""Tests for agents.leads_tool — the chat agent's view into Clonett's own
+"""Tests for agents.leads_tool — the chat agent's view into Clonet's own
 backlog, built after live testing found the agent had no way to answer
 "what's pending my approval" or "what happened with <lead>" and guessed
 at an unrelated external CRM instead.

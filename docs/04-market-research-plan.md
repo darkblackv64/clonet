@@ -18,7 +18,7 @@ A sourced estimate now exists: US TAM ≈ $50M–$150M/yr, SAM ≈ $20M–$60M/y
 
 ### 3. Competitive and alternative landscape — refreshed, Oct 2026
 
-The earlier "Deal Truth"-era research (Attention AI, Momentum, Gong, Dooly, Pod) is superseded — those were call-intelligence/CRM-adjacent tools that don't match the pivoted direction. A full MECE pass now covers both AI SDR tools (11x, Artisan, Amplemarket, Reply.io, AiSDR, Qualified, Clay, Lavender) and manual workaround stacks (Apollo + Instantly/Smartlead/lemlist + ChatGPT + spreadsheet). See `08-competitive-landscape.md` for the comparison tables and the honest "where Clonett is genuinely different / where it isn't" assessment — notably, the permanent-approval-gate whitespace is only partially open (Amplemarket already occupies adjacent positioning).
+The earlier "Deal Truth"-era research (Attention AI, Momentum, Gong, Dooly, Pod) is superseded — those were call-intelligence/CRM-adjacent tools that don't match the pivoted direction. A full MECE pass now covers both AI SDR tools (11x, Artisan, Amplemarket, Reply.io, AiSDR, Qualified, Clay, Lavender) and manual workaround stacks (Apollo + Instantly/Smartlead/lemlist + ChatGPT + spreadsheet). See `08-competitive-landscape.md` for the comparison tables and the honest "where Clonet is genuinely different / where it isn't" assessment — notably, the permanent-approval-gate whitespace is only partially open (Amplemarket already occupies adjacent positioning).
 
 ### 4. Willingness to pay — desk research done, real interview data still required
 

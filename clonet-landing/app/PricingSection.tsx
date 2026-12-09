@@ -17,7 +17,7 @@ export default function PricingSection() {
                 <div className="flex-[0_0_auto] max-w-[480px] min-w-0">
                     <div className="pt-15 pb-10 pl-[var(--gutter)]">
                         <h2 className="m-0 mb-2 text-[56px] font-normal text-[var(--text)] leading-tight text-left">Flexible pricing for any scale</h2>
-                        <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">clonett connects across your stack and keeps your team&apos;s context in sync.</p>
+                        <p className="m-0 text-[20px] font-normal text-[var(--text-muted)] leading-normal text-left">Clonet connects across your stack and keeps your team&apos;s context in sync.</p>
                     </div>
                 </div>
                 <div className="flex-1 min-w-0 w-full">

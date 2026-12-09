@@ -2,7 +2,7 @@
 -- Lead -> Deal conversion
 --
 -- Resolves the "are we a CRM?" question architecturally: a lead is
--- the pre-meeting stage Clonett owns (backlog, outreach, approval);
+-- the pre-meeting stage Clonet owns (backlog, outreach, approval);
 -- a deal is the post-meeting stage (CRM-context chat, the pre-pivot
 -- product). They are one funnel, not two parallel products — once a
 -- lead converts, it's linked to the deal it became.

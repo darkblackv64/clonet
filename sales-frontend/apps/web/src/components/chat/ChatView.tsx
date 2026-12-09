@@ -39,7 +39,7 @@ export function ChatView({
   initialDealId = null,
   initialSessionType = "general",
   showLanding = false,
-  chatTitle = "Clonett Assistant",
+  chatTitle = "Clonet Assistant",
   redirectOnSessionCreated = false,
   header,
 }: ChatViewProps) {

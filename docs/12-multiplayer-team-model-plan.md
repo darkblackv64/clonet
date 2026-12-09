@@ -145,7 +145,7 @@ A 7-person team (head of sales, 2 SDRs, 2 AEs, customer success, founder) was si
 - A team's org is named "Personal workspace" and cannot be renamed.
 - The Projects page is a flat grid: no mine/following split, no quiet filter, no sort; a rep keeps every Project they handed off in their list.
 - Integrations are per person: every teammate connects every tool; no team-level connection or onboarding checklist.
-- Product UI still says "Clonett" ("Clonett Assistant").
+- Product UI still says "Clonet" ("Clonet Assistant").
 - The assistant over-reads handoff notes (attributed an internal instruction to the customer).
 - Admin summary loads every Project in memory (311 ms at 418; fine to low thousands).
 
@@ -159,7 +159,7 @@ A 7-person team (head of sales, 2 SDRs, 2 AEs, customer success, founder) was si
 - **Sidebar starts open** on a first desktop visit, so Team and Team overview are visible. Small screens no longer have the menu button covering page titles, and the Team page keeps the email visible on a phone.
 - **Admin Project detail** shows a readable CRM summary; raw data is collapsed and has no contact emails or phones.
 - **Admin summary** is computed in SQL (it loaded every Project into memory before).
-- Quick-action cards on the home screen now point at the new tools; the assistant's name is Clonett in the product UI and prompt.
+- Quick-action cards on the home screen now point at the new tools; the assistant's name is Clonet in the product UI and prompt.
 - In a shared chat the assistant names who must approve a queued action (teammates have no approval card), and treats handoff notes as internal messages, never as things the customer said.
 
 **Security finding, fixed:** the Slack @mention bot answered **anyone** in the workspace using the **connecting person's** mail and CRM, posting the answer in the channel. It now answers only the person who connected Slack; anyone else gets a one-line "I'm connected to someone else's account" and no data. Fails closed when the connecting person's Slack id is unknown.

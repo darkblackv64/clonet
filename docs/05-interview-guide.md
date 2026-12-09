@@ -1,4 +1,4 @@
-# Clonett Customer Discovery Interview Guide
+# Clonet Customer Discovery Interview Guide
 
 Built on The Mom Test (Rob Fitzpatrick). Three rules underlie every question here:
 
@@ -14,7 +14,7 @@ Target: 10+ solo AEs/BDRs at early-stage B2B startups (10–50 people) you alrea
 
 Legend: SDR = sales development rep; BDR = business development rep; AE = account executive. Placeholders: `{name}`, `{role}`, `{company}`, `{detail}` (something specific they said or posted; without it the message reads as a template). Connection notes stay under LinkedIn's 300-character limit.
 
-Rules for every message: do not mention Clonett or "free" (the interview is the screen, see Part 4); one small ask (20 minutes, 15 on the nudge); a reason for writing to this person. Send about 30 requests to book roughly 8–10 calls (a guess, not a benchmark). Send each variant to about 10 people and drop any that gets no replies.
+Rules for every message: do not mention Clonet or "free" (the interview is the screen, see Part 4); one small ask (20 minutes, 15 on the nudge); a reason for writing to this person. Send about 30 requests to book roughly 8–10 calls (a guess, not a benchmark). Send each variant to about 10 people and drop any that gets no replies.
 
 ### Connection notes: reps (SDR/BDR)
 1. Hi {name}, I'm building a tool for reps with a pile of old leads they never get to. I'm trying to learn how people handle that today. Could I borrow 20 minutes of your time?
@@ -52,13 +52,13 @@ Rules for every message: do not mention Clonett or "free" (the interview is the 
 
 ## Before the call
 
-- Don't mention Clonett in the invite. Frame it as "I want to understand how you actually work your backlog" — not "I'm validating my startup idea."
+- Don't mention Clonet in the invite. Frame it as "I want to understand how you actually work your backlog" — not "I'm validating my startup idea."
 - Set a real time box (20–30 min). Casual beats formal — a quick call is fine, doesn't need to be a big meeting.
 - Bring a notebook, not a pitch deck.
 
 ---
 
-## Part 1 — Discovery (say nothing about Clonett yet)
+## Part 1 — Discovery (say nothing about Clonet yet)
 
 ### Opening — get them talking about their actual week
 - Walk me through what your week looked like the last time you were working through your lead backlog.
@@ -119,8 +119,8 @@ All four must be true to offer the pilot:
 | # | Criterion | What counts as evidence |
 |---|---|---|
 | 1 | Works an old-lead backlog themselves | Roughly 200+ leads they are not getting to; they can name where the list lives |
-| 2 | Sends from Gmail | Clonett sends through Gmail today; Outlook-only is a no-fit for now |
-| 3 | Owns their outreach and can approve their own emails | Needs no manager sign-off to send; every email is approved by them in Clonett |
+| 2 | Sends from Gmail | Clonet sends through Gmail today; Outlook-only is a no-fit for now |
+| 3 | Owns their outreach and can approve their own emails | Needs no manager sign-off to send; every email is approved by them in Clonet |
 | 4 | Did outreach in the last 30 days | They can describe the last email they sent. This is the hardest signal to fake |
 
 Any one of these makes it a no-fit; use a "thank and ask for a referral" message above:
@@ -140,7 +140,7 @@ Bias check: people you know, and people who like you, say "sounds useful". That 
 5. Send the setup steps the same day (see `13-pilot-onboarding-checklist.md`). Momentum fades after 48 hours.
 
 Offer messages (pick one):
-1. Thanks for your time, {name}. You said {detail}, and that's the problem I'm building around. Want to try Clonett free for two weeks on your own leads? You approve every email before it goes out. I'd ask for 15 minutes of feedback at the end.
+1. Thanks for your time, {name}. You said {detail}, and that's the problem I'm building around. Want to try Clonet free for two weeks on your own leads? You approve every email before it goes out. I'd ask for 15 minutes of feedback at the end.
 2. {name}, thanks for the call. Based on what you described, you'd get value from the tool. I can set you up this week, free for two weeks, with your own list. Do you want in?
 3. Thanks again, {name}. I'm giving a few people early access, free, in exchange for honest feedback. Your {detail} makes you a good fit. Interested?
 4. Hi {name}, I built a first version around problems like {detail}. I'd like you to use it on your real backlog for two weeks. Nothing sends without your approval. Can I send you the setup steps?

@@ -1,6 +1,6 @@
 """Tests for the Slack Socket Mode @mention listener.
 
-`_handle_app_mention` is the core of the feature: resolve which Clonett
+`_handle_app_mention` is the core of the feature: resolve which Clonet
 user owns the Slack workspace, run the exact same `routers.chat.
 send_message` pipeline the web chat uses, then post the reply back in
 the mention's thread. These tests verify that orchestration without a
@@ -190,7 +190,7 @@ class TestHandleAppMention:
 
 
 class TestMaybeHandleThreadReply:
-    """Lets a human keep talking in a thread Clonett already started,
+    """Lets a human keep talking in a thread Clonet already started,
     without re-mentioning the bot every turn. Found missing via live
     testing: a thread reply with no @mention produces no Slack event at
     all for app_mention subscribers, so the bot never saw it."""
@@ -263,7 +263,7 @@ class TestOnlyTheConnectedPersonCanDriveTheAssistant:
             await socket_mode._handle_app_mention(event)
         mock_send.assert_not_called()  # the chat pipeline (and so the connector's tools) never ran
         sent = fake_service.send_message.await_args.kwargs
-        assert sent['channel'] == 'C1' and "someone else's Clonett" in sent['text']
+        assert sent['channel'] == 'C1' and "someone else's Clonet" in sent['text']
 
     async def test_a_plain_thread_reply_from_a_teammate_is_ignored_silently(self):
         fake_service = MagicMock(); fake_service.send_message = AsyncMock()

@@ -1,4 +1,4 @@
-# Contributing to Clonett
+# Contributing to Clonet
 
 Thanks for helping. This file is the short path from clone to merged pull request (PR). Deeper backend and frontend notes live in [docs/15-developer-usage-knowledge.md](docs/15-developer-usage-knowledge.md).
 

@@ -49,7 +49,7 @@ async def _my_projects_impl(query: str, quiet_only: bool) -> dict:
 
 @tool
 def list_my_projects(query: str = '', quiet_only: bool = False) -> str:
-    """List the Clonett projects the user works (owns or collaborates on).
+    """List the Clonet projects the user works (owns or collaborates on).
 
     Use this for "which of my projects need attention", "what should I work on
     today", "what has gone quiet", "what did I just take over", or "what's the

@@ -8,14 +8,14 @@ import { getSupabaseClient } from "@/lib/supabase/client";
 // you open the app is a nice touch, but it must not change mid-session
 // (that would look like a bug, not personality).
 const TAGLINE_TEMPLATES: ((name: string) => string)[] = [
-  (name) => `${name}'s Clonett Workspace`,
+  (name) => `${name}'s Clonet Workspace`,
   (name) => `${name}'s Workspace`,
-  (name) => `Clonett · ${name}`,
-  (name) => `${name} @ Clonett`,
-  (name) => `${name}'s Clonett`,
-  (name) => `Clonett for ${name}`,
+  (name) => `Clonet · ${name}`,
+  (name) => `${name} @ Clonet`,
+  (name) => `${name}'s Clonet`,
+  (name) => `Clonet for ${name}`,
   (name) => `${name}'s Deal Desk`,
-  (name) => `${name} · Clonett Workspace`,
+  (name) => `${name} · Clonet Workspace`,
 ];
 
 function capitalize(word: string): string {
@@ -39,7 +39,7 @@ function deriveFirstName(user: {
 }
 
 export function WorkspaceLabel() {
-  const [label, setLabel] = useState("Clonett");
+  const [label, setLabel] = useState("Clonet");
 
   useEffect(() => {
     let active = true;
@@ -54,7 +54,7 @@ export function WorkspaceLabel() {
           TAGLINE_TEMPLATES[Math.floor(Math.random() * TAGLINE_TEMPLATES.length)];
         setLabel(template(name));
       } catch {
-        // Keep the "Clonett" fallback already in state.
+        // Keep the "Clonet" fallback already in state.
       }
     })();
     return () => {

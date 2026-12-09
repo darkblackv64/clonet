@@ -1,6 +1,6 @@
 # 15 — Developer usage knowledge
 
-Practical notes for working on Clonett. Everything here was checked against the code; where something was not checked it says so. Update this file when you learn something non-obvious.
+Practical notes for working on Clonet. Everything here was checked against the code; where something was not checked it says so. Update this file when you learn something non-obvious.
 
 **Legend:** SSE = server-sent events (the one-way stream the chat uses). OAuth = the "Log in with X" permission flow. `invalid_grant` = Google's error for a dead refresh token. CRM = customer relationship management tool (HubSpot, Salesforce). PII = personal data about a person.
 

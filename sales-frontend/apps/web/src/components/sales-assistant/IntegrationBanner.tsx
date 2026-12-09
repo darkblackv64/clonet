@@ -60,7 +60,7 @@ export function IntegrationBanner() {
         {/* Text content - horizontal on mobile */}
         <p className="banner-title text-[13px] md:text-[14px] font-medium text-[var(--text-primary)] leading-tight flex-shrink-0">
           <span className="hidden md:inline">
-            Get the most out of Clonett by connecting your tools
+            Get the most out of Clonet by connecting your tools
           </span>
           <span className="inline md:hidden">
             Connect your tools

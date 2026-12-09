@@ -5,9 +5,9 @@
 -- connected HubSpot/Salesforce sources by company name and DMs the user
 -- via Slack when any deal/opportunity under that company comes back
 -- already Closed Won/Lost -- the scenario this exists for: the rep still
--- treats a Project as open in Clonett while the real CRM record has
+-- treats a Project as open in Clonet while the real CRM record has
 -- already been closed out, possibly by someone else or through a
--- channel Clonett didn't see.
+-- channel Clonet didn't see.
 --
 -- Tracked by a list of external record ids (HubSpot deal id / Salesforce
 -- opportunity id) rather than a single timestamp like stale_notified_at:

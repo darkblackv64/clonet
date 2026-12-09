@@ -163,7 +163,7 @@ class TestSendMessageToolAndExecutorRegistration:
 
 
 class TestFindUserIdByTeam:
-    """Used by the Socket Mode @mention listener to resolve which Clonett
+    """Used by the Socket Mode @mention listener to resolve which Clonet
     user owns an incoming event's Slack workspace."""
 
     def test_finds_the_user_id_for_a_matching_team(self):

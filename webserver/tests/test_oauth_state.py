@@ -11,7 +11,7 @@ OWN OAuth consent with their OWN account, hand-craft
 `state=<victim_user_id>:hubspot` directly in the provider's authorize
 URL (no need to go through our own `/auth/.../initiate` endpoint at
 all), and our callback would bind the ATTACKER's connected account to
-the VICTIM's Clonett user -- no victim interaction needed, since the
+the VICTIM's Clonet user -- no victim interaction needed, since the
 attacker's own browser completes the entire flow by itself.
 """
 

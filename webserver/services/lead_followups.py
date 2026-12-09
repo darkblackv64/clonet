@@ -3,7 +3,7 @@
 
 `lead_reply_sync` already reacts when a lead *replies*. Nothing reacted when
 a lead stayed *silent*, so a rep had to remember who was owed a follow-up --
-the exact job Clonett exists to take over. This module finds sent leads that
+the exact job Clonet exists to take over. This module finds sent leads that
 have gone quiet and drafts the next follow-up.
 
 It only ever DRAFTS: `lead_drafting.generate_draft` opens the same approval

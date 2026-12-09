@@ -10,7 +10,7 @@
 
 A qualifying company is: **B2B, 10–50 employees, running an active outbound sales motion, without a dedicated multi-person SDR org** — i.e., a solo AE/BDR or a 1–3 person outbound team. This is narrower than "B2B SaaS company" and narrower than "10–50 person company" generally; both broader figures below are cut down to this definition step by step, with each cut stated as an assumption.
 
-**Scope: US market only.** Data availability and B2B SaaS density are both far better documented for the US than for Latin America. See the *Geography note* at the end for why LatAm is deliberately excluded from this sizing pass despite Clonett's association with a Mexico-based parent organization.
+**Scope: US market only.** Data availability and B2B SaaS density are both far better documented for the US than for Latin America. See the *Geography note* at the end for why LatAm is deliberately excluded from this sizing pass despite Clonet's association with a Mexico-based parent organization.
 
 ---
 
@@ -43,13 +43,13 @@ A qualifying company is: **B2B, 10–50 employees, running an active outbound sa
 
 ## Step 2 — Price point
 
-No Clonett price is set yet (see `09-pricing-and-willingness-to-pay.md` for the full pricing analysis, which recommends a **$39/month base + $0.25/lead overage** hypothesis). For this sizing exercise, anchor to a blended placeholder:
+No Clonet price is set yet (see `09-pricing-and-willingness-to-pay.md` for the full pricing analysis, which recommends a **$39/month base + $0.25/lead overage** hypothesis). For this sizing exercise, anchor to a blended placeholder:
 
-- Sales-engagement infrastructure (Instantly, Smartlead): $37–39/mo — too cheap, commoditized email infra, not Clonett's positioning.
+- Sales-engagement infrastructure (Instantly, Smartlead): $37–39/mo — too cheap, commoditized email infra, not Clonet's positioning.
 - Data/enrichment platforms (Apollo): list price $59–149/mo, real-world street spend $150–400/user/month once credits/overages are included.
-- Fully autonomous AI-SDR agents (Artisan, 11x): $400–5,000+/mo — Clonett is explicitly *not* this; it's approval-gated, not autonomous.
+- Fully autonomous AI-SDR agents (Artisan, 11x): $400–5,000+/mo — Clonet is explicitly *not* this; it's approval-gated, not autonomous.
 
-Clonett sits architecturally between "enrichment tool" and "autonomous AI SDR." A defensible placeholder for TAM math: **$300–500/month per account.** This is unvalidated and should converge with the recommended pricing hypothesis in file 09 once willingness-to-pay interviews run — treat it as a planning input, not a decision.
+Clonet sits architecturally between "enrichment tool" and "autonomous AI SDR." A defensible placeholder for TAM math: **$300–500/month per account.** This is unvalidated and should converge with the recommended pricing hypothesis in file 09 once willingness-to-pay interviews run — treat it as a planning input, not a decision.
 
 ---
 
@@ -87,7 +87,7 @@ SAM ≈ $20M – $60M / year (US), midpoint ~$35M/year
 
 Benchmarked against actual trajectories of comparable tools entering this exact competitive space (see `08-competitive-landscape.md` for full vendor detail):
 
-- **Artisan AI** (well-funded — $30M+ raised, heavy PR/marketing spend): reported ~250 customers and $5M ARR around its Series A, growing to $9M+ ARR roughly a year later ([CBInsights](https://www.cbinsights.com/company/artisan-ai/financials); [SaaSHero](https://www.saashero.net/strategy/artisan-ai-b2b-lead-generation/)). This is the **high end** of plausible first-18-month trajectories — it reflects venture-scale marketing spend and headcount Clonett does not have at this stage, and Artisan also hit a public trust incident (see file 08) that complicates reading its growth as a clean signal.
+- **Artisan AI** (well-funded — $30M+ raised, heavy PR/marketing spend): reported ~250 customers and $5M ARR around its Series A, growing to $9M+ ARR roughly a year later ([CBInsights](https://www.cbinsights.com/company/artisan-ai/financials); [SaaSHero](https://www.saashero.net/strategy/artisan-ai-b2b-lead-generation/)). This is the **high end** of plausible first-18-month trajectories — it reflects venture-scale marketing spend and headcount Clonet does not have at this stage, and Artisan also hit a public trust incident (see file 08) that complicates reading its growth as a clean signal.
 - A bootstrapped/small-team entrant realistically captures a fraction of that. Comparable bootstrapped sales-tool launches (early Instantly/Smartlead-style trajectories) typically land in the tens-to-low-hundreds of paying customers in year one, scaling via word-of-mouth/community rather than paid acquisition.
 
 ```
@@ -121,7 +121,7 @@ As a share of SAM, this is **~0.5%–2.5% penetration** in the first 18–24 mon
 
 ## Geography note
 
-This analysis is **US-only**. LatAm (relevant given Clonett's association with a Mexico-based parent organization) is a much smaller, earlier-stage pool: roughly 17,000 SaaS-focused firms across Latin America, with Mexico at ~17% of that regional count (≈40–44 Mexico-headquartered B2B SaaS companies by one directory's count — likely an undercount, since most LatAm company directories undersample small/unlisted startups) ([RevenueBase — Mexico B2B SaaS companies, 2026](https://revenuebase.ai/companies/b2b-saas-companies/mexico)). Mexican startups in this segment drew **$2.02B in investment in 2025**, signaling real momentum, but the base company count is roughly two orders of magnitude smaller than the US.
+This analysis is **US-only**. LatAm (relevant given Clonet's association with a Mexico-based parent organization) is a much smaller, earlier-stage pool: roughly 17,000 SaaS-focused firms across Latin America, with Mexico at ~17% of that regional count (≈40–44 Mexico-headquartered B2B SaaS companies by one directory's count — likely an undercount, since most LatAm company directories undersample small/unlisted startups) ([RevenueBase — Mexico B2B SaaS companies, 2026](https://revenuebase.ai/companies/b2b-saas-companies/mexico)). Mexican startups in this segment drew **$2.02B in investment in 2025**, signaling real momentum, but the base company count is roughly two orders of magnitude smaller than the US.
 
 **Recommendation:** treat LatAm as a Phase 2 expansion market, not a sizing input for v1 — the US TAM/SAM alone is large enough to justify the MVP, and LatAm company-count data is too thin to size reliably yet.
 

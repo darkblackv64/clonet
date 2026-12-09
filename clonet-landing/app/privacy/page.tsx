@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Privacy Policy — Clonett',
-  description: 'Clonett Privacy Policy',
+  title: 'Privacy Policy — Clonet',
+  description: 'Clonet Privacy Policy',
 };
 
 export default function PrivacyPage() {
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         <h1 className="text-3xl font-normal mb-8">Privacy Policy</h1>
         <div className="prose prose-invert prose-p:text-[var(--text-muted)] prose-p:leading-relaxed max-w-none">
           <p className="text-[var(--text)]/70">
-            Clonett is committed to protecting user privacy. This policy explains how we collect, use, and safeguard personal data in our B2B sales AI system.
+            Clonet is committed to protecting user privacy. This policy explains how we collect, use, and safeguard personal data in our B2B sales AI system.
           </p>
 
           <h2 className="text-xl font-normal text-[var(--text)] mt-8 mb-4">Information We Collect</h2>
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
           </p>
           <ul className="list-disc pl-6 space-y-1 text-[var(--text-muted)] leading-relaxed my-4">
             <li><strong className="text-[var(--text)]/80">Account data</strong>: Name, email, integration credentials (e.g., HubSpot, Gmail, Notion API tokens)</li>
-            <li><strong className="text-[var(--text)]/80">Usage data</strong>: Clonett interactions, deal queries, generated outputs</li>
+            <li><strong className="text-[var(--text)]/80">Usage data</strong>: Clonet interactions, deal queries, generated outputs</li>
             <li><strong className="text-[var(--text)]/80">Integration data</strong>: Content accessed via tools (emails, CRM records, Notion pages) processed transiently</li>
             <li><strong className="text-[var(--text)]/80">Technical data</strong>: IP, device info, security logs</li>
           </ul>

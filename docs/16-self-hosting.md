@@ -1,6 +1,6 @@
 # 16 — Self-hosting
 
-How to run your own Clonett instance. Written from the code and CI setup; the production-deploy section is **not tested end to end** and says so.
+How to run your own Clonet instance. Written from the code and CI setup; the production-deploy section is **not tested end to end** and says so.
 
 **Legend:** RLS = Postgres row-level security (per-row rules in the database; the API connects as `postgres`, which bypasses them, so they only protect direct Supabase access). JWT = signed login token. JWKS = the public keys used to verify a JWT. OAuth app = the client id/secret you register with Google, HubSpot, etc.
 
@@ -69,7 +69,7 @@ HubSpot scopes: `crm.objects.{contacts,deals,companies}.{read,write}`. Slack mes
 
 ## 6. Sending safely
 
-- Connect a **secondary domain** mailbox, not your primary one. Clonett sends from whichever Gmail account the user connects and does not yet enforce this (see [ROADMAP.md](../ROADMAP.md)).
+- Connect a **secondary domain** mailbox, not your primary one. Clonet sends from whichever Gmail account the user connects and does not yet enforce this (see [ROADMAP.md](../ROADMAP.md)).
 - Keep `OUTREACH_DAILY_SEND_CAP` low while a new mailbox warms up (there is no automatic warm-up ramp yet).
 - Setup and weekly metrics for a pilot: [13-pilot-onboarding-checklist.md](13-pilot-onboarding-checklist.md).
 

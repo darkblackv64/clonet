@@ -2,7 +2,7 @@
 -- Leads pipeline (backlog -> verify -> enrich -> prioritize ->
 -- draft -> approve -> send -> monitor -> follow-up)
 --
--- This is the pivot described in docs/01-03: Clonett stops being
+-- This is the pivot described in docs/01-03: Clonet stops being
 -- only a deal-context chat assistant and gains the proactive
 -- outreach loop. It deliberately reuses the existing CRM write
 -- approval machinery (`crm_audit_log` + the confirm/cancel

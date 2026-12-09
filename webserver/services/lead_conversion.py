@@ -1,7 +1,7 @@
 """Lead -> Deal conversion.
 
-This is the architectural answer to "is Clonett just a CRM?": a lead is the
-pre-meeting backlog entity Clonett owns end to end (verify, enrich,
+This is the architectural answer to "is Clonet just a CRM?": a lead is the
+pre-meeting backlog entity Clonet owns end to end (verify, enrich,
 prioritize, draft, approve, send). A deal is the post-meeting entity the
 pre-pivot chat assistant already handles (CRM-context chat, memory). They
 are one funnel, not two parallel products — converting a lead creates the

@@ -1,4 +1,4 @@
-"""Gives the agent visibility into Clonett's own leads/backlog pipeline.
+"""Gives the agent visibility into Clonet's own leads/backlog pipeline.
 
 Live testing this session found a real gap: asking the chat "what's
 pending my approval" or "what happened with <lead>" had no tool to
@@ -73,7 +73,7 @@ async def _search_leads_impl(query: str, status: str) -> dict[str, Any]:
 
 @tool
 def search_leads(query: str = '', status: str = '') -> str:
-    """Search Clonett's own lead/backlog pipeline -- NOT HubSpot or Salesforce.
+    """Search Clonet's own lead/backlog pipeline -- NOT HubSpot or Salesforce.
 
     Use this whenever the user asks about "my leads", "the backlog", "who's
     waiting on a reply", or names someone you don't recognize from an
@@ -136,7 +136,7 @@ async def _get_lead_detail_impl(name_or_email: str) -> dict[str, Any]:
 
 @tool
 def get_lead_detail(name_or_email: str) -> str:
-    """Get full detail on one Clonett lead -- NOT HubSpot or Salesforce.
+    """Get full detail on one Clonet lead -- NOT HubSpot or Salesforce.
 
     Use this to answer "what's the status with <name>", "did <name> ever
     reply", "what happened with <lead>" -- check here before assuming an
