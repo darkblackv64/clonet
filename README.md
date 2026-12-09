@@ -78,7 +78,7 @@ Details and limits: [demo/README.md](demo/README.md).
 Prerequisites: [uv](https://docs.astral.sh/uv/), Node 20+, [pnpm](https://pnpm.io), a Supabase project (or any Postgres 15+ with the `auth` schema stand-ins from `webserver/scripts/setup_test_db.sh`), and an OpenRouter API key.
 
 ```bash
-git clone https://github.com/darkblackv64/clonett.git && cd clonett
+git clone https://github.com/darkblackv64/clonet.git && cd clonet
 
 # 1. Backend  → http://localhost:8000  (interactive API docs at /docs)
 cd webserver
