@@ -21,6 +21,9 @@ USER_ID = '11111111-1111-4111-8111-111111111111'
 EMAIL = 'demo@example.com'
 PASSWORD = 'demo-password'
 PORT = int(os.getenv('AUTH_PORT', '54321'))
+# 127.0.0.1 by default. docker-compose sets 0.0.0.0 inside the container and
+# publishes the port on the host's 127.0.0.1 only.
+HOST = os.getenv('AUTH_HOST', '127.0.0.1')
 KID = 'demo-key-1'
 
 _private = ec.generate_private_key(ec.SECP256R1())
@@ -93,6 +96,14 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, _session())
         if path.endswith('/auth/v1/logout'):
             return self._send(204)
+        # One fixed user: no real sign-up or reset. Answer like Supabase does
+        # (an error the page shows, a neutral 200 for reset) so the new pages
+        # can be clicked through in the demo.
+        if path.endswith('/auth/v1/signup'):
+            return self._send(422, {'code': 422, 'error_code': 'signup_disabled',
+                                    'msg': f'Sign-up is off in the demo. Sign in as {EMAIL} / {PASSWORD}.'})
+        if path.endswith('/auth/v1/recover'):
+            return self._send(200, {})
         self._send(404, {'msg': 'not found'})
 
     def log_message(self, *args):
@@ -100,5 +111,5 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    print(f'Demo auth server on http://127.0.0.1:{PORT}  (login: {EMAIL} / {PASSWORD})')
-    ThreadingHTTPServer(('127.0.0.1', PORT), Handler).serve_forever()
+    print(f'Demo auth server on http://{HOST}:{PORT}  (login: {EMAIL} / {PASSWORD})')
+    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()

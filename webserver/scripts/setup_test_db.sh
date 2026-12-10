@@ -23,16 +23,8 @@ PSQL+=("$URL" -v ON_ERROR_STOP=1 -q)
 DROP SCHEMA IF EXISTS public CASCADE;
 DROP SCHEMA IF EXISTS auth CASCADE;
 CREATE SCHEMA public;
-CREATE SCHEMA auth;
-DO $$ BEGIN
-  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
-  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'anon') THEN CREATE ROLE anon NOLOGIN; END IF;
-END $$;
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-CREATE TABLE auth.users (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text);
-CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
-  $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 SQL
+"${PSQL[@]}" < "$(dirname "$0")/auth_standins.sql"
 
 for f in "$(dirname "$0")"/../migrations/*.sql; do
   echo "applying $(basename "$f")"

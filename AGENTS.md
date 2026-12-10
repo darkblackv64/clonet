@@ -121,8 +121,9 @@ uv run ruff check . --isolated --select F,E9 --exclude .venv   # the CI lint gat
 cd sales-frontend/apps/web && pnpm install
 pnpm dev | pnpm lint | pnpm exec tsc --noEmit | pnpm test
 
-# No-accounts demo (fake data, local Postgres)
-demo/run_demo.sh start                            # http://localhost:3100
+# No-accounts demo (fake data, stand-in login)
+docker compose up --build                         # http://localhost:3100, Docker only
+demo/run_demo.sh start                            # same demo from source
 ```
 
 `docs/sample-backlog.csv` exercises the CSV importer: duplicates, bad formats, missing emails, dead and disposable domains. Its "good" rows use reserved `example.*` domains, which publish a null MX record, so **Verify marks them `invalid_email` on purpose**. To test a real send, replace one row with an address you own.

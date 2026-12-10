@@ -1,0 +1,7 @@
+# .env.local holds real keys on dev machines: never copy it into an image.
+.env
+.env.*
+!.env.example
+node_modules
+.next
+*.tsbuildinfo

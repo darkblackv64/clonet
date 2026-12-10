@@ -38,8 +38,7 @@ Done in the 2026-11-22 hardening pass (see [SECURITY.md](SECURITY.md)): CORS all
 
 ## 5. Developer experience and quality
 
-- [ ] **Self-serve sign-up page.** Today users must be created by hand in Supabase (`signInWithPassword` only). Add sign-up and password reset to the login screen. **good first issue**
-- [ ] **Dockerfile + `docker-compose.yml`** for one-command local start (API, UI, Postgres with the `auth` stand-ins). **good first issue**
+- [ ] **Production compose file.** `docker-compose.yml` is the demo stack (stand-in login, fake data). A second file for real use (hosted Supabase, real keys from env, TLS in front) would make self-hosting one command too. The Dockerfiles in `webserver/` and `sales-frontend/apps/web/` already work for it. **good first issue**
 - [ ] **Adopt the full ruff ruleset incrementally.** `pyproject.toml` selects `E,F,I,D,UP`, which currently reports ~1.5k findings (mostly docstring and typing style). CI enforces only `F,E9`. Fix by rule family, auto-fix first (`ruff check --fix`), then widen the CI gate.
 - [ ] **Frontend test coverage is thin** (3 test files, 22 tests; backend has ~740). Add component tests for chat, approval cards and lead import. **good first issue**
 - [ ] **E2E smoke test** (Playwright): sign in, import `docs/sample-backlog.csv`, approve a draft against a stubbed mail provider.

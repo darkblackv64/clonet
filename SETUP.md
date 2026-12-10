@@ -111,7 +111,20 @@ cd webserver && uv sync && uv run uvicorn main:app --reload --port 8000
 cd sales-frontend/apps/web && pnpm install && pnpm dev
 ```
 
-There is **no sign-up page**. Create the user in Supabase → Authentication → Users → *Add user* → *Create new user* (email + password, tick **Auto confirm user**).
+Open <http://localhost:3000/signup> and create the first account. (Or in Supabase → Authentication → Users → *Add user*, with **Auto confirm user** ticked.)
+
+#### Sign-up and password reset
+
+The app has sign-up, "forgot password" and reset pages. Email links land on `/auth/callback`. Settings live in **Supabase → Authentication**:
+
+| Setting | Where | What to set |
+|---|---|---|
+| Allowed redirect URLs | URL Configuration → *Redirect URLs* | Add `<app>/auth/callback` (e.g. `http://localhost:3000/auth/callback`), or email links fail. Set *Site URL* to `<app>`. |
+| Who can sign up | Sign In / Providers → *Allow new users to sign up* | **This is the real switch.** Supabase's public API accepts sign-ups whenever it is on, whether or not the app shows the page. Turn it off for a private instance and add people by invitation or by hand. |
+| Confirm email | Sign In / Providers → Email → *Confirm email* | On (default): new users must click a link first. Off: they are signed in at once. |
+| Hide the sign-up page | `.env.local`: `NEXT_PUBLIC_DISABLE_SIGNUP=true` | Cosmetic only: hides the link and page. Pair it with turning sign-ups off above. |
+
+Supabase's built-in email sender is rate-limited and meant for testing; for real users set *SMTP Settings* to your own provider.
 
 **Check:**
 - `curl -s http://localhost:8000/api/v1/health` returns `"status":"healthy"`. This only shows that the API process is up; it does **not** test the database. Signing in and opening the Backlog does.
@@ -287,5 +300,7 @@ More in [docs/15, section 13](docs/15-developer-usage-knowledge.md#13-debugging-
 | `NEXT_PUBLIC_API_URL` (`.env.local`) | R | No | App |
 | `NEXT_PUBLIC_SUPABASE_URL` (`.env.local`) | R | No | App |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` (`.env.local`) | R | No (public by design) | App |
+| `NEXT_PUBLIC_DISABLE_SIGNUP` (`.env.local`) | O | No | App |
+| `SUPABASE_INTERNAL_URL` (app server env) | O (containers) | No | App |
 | `NEXT_PUBLIC_SITE_URL` (`.env.local`) | O | No | App |
 | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_BOOK_DEMO_URL` (`clonet-landing/.env`) | O | No | Landing |
