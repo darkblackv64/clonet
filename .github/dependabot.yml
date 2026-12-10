@@ -15,6 +15,9 @@ updates:
       # react and react-dom must always be the same version.
       react:
         patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      # eslint-config-next must match the installed next version.
+      next:
+        patterns: ["next", "eslint-config-next"]
     ignore:
       # Types must match the Node version CI and self-hosters run (22), not the newest Node.
       - dependency-name: "@types/node"
@@ -23,15 +26,12 @@ updates:
     directory: /clonet-landing
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
-    groups:
-      react:
-        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
     ignore:
-      # Matches .nvmrc (Node 20).
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
-      # Tailwind 4 is a config rewrite (CSS-first config, new PostCSS plugin), not a bump.
-      - dependency-name: "tailwindcss"
+      # The marketing site is held on its Next 14 / React 18 / Tailwind 3 stack.
+      # Majors there (React 19, eslint-config-next 16, TypeScript 7, Tailwind 4)
+      # each need a framework migration, not a bump; take them on together
+      # when someone works on the site. Patch and minor updates still come.
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
