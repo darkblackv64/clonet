@@ -9,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from main import app
+from tests.route_walk import iter_routes
 
 
 @pytest.mark.parametrize('method', ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'])
@@ -25,7 +26,9 @@ def test_preflight_allows_every_method_the_api_uses(method):
 def test_every_method_used_by_a_route_is_allowed_by_cors():
     from config import CORS_CONFIG
 
-    used = {m for route in app.routes for m in getattr(route, 'methods', set())} - {'HEAD'}
+    routes = [r for path, r in iter_routes(app.routes) if path.startswith('/api/')]
+    assert routes, 'found no API routes: the walk is broken, so this check would pass vacuously'
+    used = {m for route in routes for m in getattr(route, 'methods', set())} - {'HEAD'}
     missing = used - set(CORS_CONFIG['allow_methods'])
     assert not missing, f'routes use methods CORS would block: {missing}'
 

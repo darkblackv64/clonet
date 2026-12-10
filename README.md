@@ -182,11 +182,11 @@ demo/run_demo.sh start      # fake data, local Postgres, no API keys
 demo/run_demo.sh stop
 ```
 
-Needs Docker, [uv](https://docs.astral.sh/uv/), Node 20+ and pnpm. Chat, Enrich and Draft need a real LLM key, so they fail in the demo. Details: [demo/README.md](demo/README.md).
+Needs Docker, [uv](https://docs.astral.sh/uv/), Node 22+ and pnpm. Chat, Enrich and Draft need a real LLM key, so they fail in the demo. Details: [demo/README.md](demo/README.md).
 
 ## Run it with your own accounts
 
-**Prerequisites:** [uv](https://docs.astral.sh/uv/) (installs Python 3.12 for you), Node 20+, [pnpm](https://pnpm.io), a free [Supabase](https://supabase.com) project, and an [OpenRouter](https://openrouter.ai) API key.
+**Prerequisites:** [uv](https://docs.astral.sh/uv/) (installs Python 3.12 for you), Node 22+, [pnpm](https://pnpm.io), a free [Supabase](https://supabase.com) project, and an [OpenRouter](https://openrouter.ai) API key.
 
 ```bash
 git clone https://github.com/darkblackv64/clonet.git && cd clonet

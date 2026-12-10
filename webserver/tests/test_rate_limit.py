@@ -15,6 +15,7 @@ from auth.supabase import CurrentUser
 from auth.supabase import get_current_user
 from main import app as real_app
 from services import rate_limit as rl
+from tests.route_walk import iter_routes
 
 
 @pytest.fixture(autouse=True)
@@ -91,6 +92,9 @@ def test_disable_switch(monkeypatch):
 ])
 def test_real_routes_are_wired_to_the_limiter(method, path):
     """Guards against someone re-declaring a route and silently dropping the limit."""
-    route = next(r for r in real_app.routes if getattr(r, 'path', None) == path and method in r.methods)
+    route = next(
+        r for full, r in iter_routes(real_app.routes)
+        if full == path and method in getattr(r, 'methods', set())
+    )
     names = {d.call.__qualname__ for d in route.dependant.dependencies}
     assert any('rate_limit' in n for n in names), f'{method} {path} has no rate limit'

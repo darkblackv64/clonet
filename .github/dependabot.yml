@@ -1,6 +1,9 @@
 version: 2
 updates:
-  - package-ecosystem: pip          # webserver uses uv; Dependabot reads pyproject.toml
+  # The `uv` ecosystem updates pyproject.toml AND uv.lock together. (The old
+  # `pip` setting only touched pyproject.toml, and CI installs from the lock,
+  # so those PRs passed without ever testing the new version.)
+  - package-ecosystem: uv
     directory: /webserver
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
@@ -8,10 +11,28 @@ updates:
     directory: /sales-frontend/apps/web
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    groups:
+      # react and react-dom must always be the same version.
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+    ignore:
+      # Types must match the Node version CI and self-hosters run (22), not the newest Node.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /clonet-landing
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    groups:
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+    ignore:
+      # Matches .nvmrc (Node 20).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Tailwind 4 is a config rewrite (CSS-first config, new PostCSS plugin), not a bump.
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }

@@ -8,7 +8,7 @@ open http://localhost:3100      # sign in: demo@example.com / demo-password
 demo/run_demo.sh stop
 ```
 
-Requires Docker, [uv](https://docs.astral.sh/uv/), Node 20+ and pnpm. The first start downloads packages and takes a few minutes. Optional marketing site: `demo/run_demo.sh landing` (port 4100).
+Requires Docker, [uv](https://docs.astral.sh/uv/), Node 22+ and pnpm. The first start downloads packages and takes a few minutes. Optional marketing site: `demo/run_demo.sh landing` (port 4100).
 
 ## What is real and what is faked
 
