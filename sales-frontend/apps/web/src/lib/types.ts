@@ -192,6 +192,17 @@ export interface LeadImportResult {
   total_rows: number;
 }
 
+/** Outreach results, counted per lead; every count is a subset of `contacted`. */
+export interface LeadOutreachStats {
+  contacted: number;
+  replied: number;
+  positive: number;
+  negative: number;
+  opted_out: number;
+  bounced: number;
+  followups_sent: number;
+}
+
 export interface LeadVerifyResult {
   checked: number;
   valid: number;

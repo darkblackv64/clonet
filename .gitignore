@@ -252,3 +252,5 @@ pnpm-debug.log*
 
 # README GIF frames (demo/record_gif.mjs); only the finished GIF is committed
 demo/.gif-frames/
+# Blind-test working files hold real lead data (webserver/scripts/blind_test.py)
+blind/

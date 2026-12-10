@@ -260,6 +260,7 @@ CI runs on every pull request ([.github/workflows](.github/workflows)). It runs 
 | [AGENTS.md](AGENTS.md) | AI coding agents: how it fits together and what must never change |
 | [docs/15-developer-usage-knowledge.md](docs/15-developer-usage-knowledge.md) | Working on the code: integrations, chat protocol, debugging |
 | [docs/16-self-hosting.md](docs/16-self-hosting.md) | Running your own instance in production |
+| [docs/14](docs/14-draft-quality-blind-test.md) and [docs/17](docs/17-first-outreach-run.md) | Proving it works: the draft-quality blind test, and a first real outreach run |
 | [docs/00-overview.md](docs/00-overview.md) | Product and research docs index |
 | [ROADMAP.md](ROADMAP.md) | Known gaps and open work (good first issues marked) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Setup, conventions, PR checklist |

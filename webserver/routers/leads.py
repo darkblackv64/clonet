@@ -26,6 +26,7 @@ as every other router in this app.
 import asyncio
 import logging
 from contextlib import contextmanager
+from datetime import datetime
 from uuid import UUID
 
 from fastapi import APIRouter
@@ -49,6 +50,7 @@ from models import LeadDecisionRequest
 from models import LeadDraftRequest
 from models import LeadImportResult
 from models import LeadMessageResponse
+from models import LeadOutreachStats
 from models import LeadReplyCheckResult
 from models import LeadResponse
 from models import LeadVerifyResult
@@ -105,6 +107,19 @@ async def list_leads(
         db, user_id=user.user_id, status=status_filter, limit=limit, offset=offset
     )
     return [LeadResponse.model_validate(r) for r in rows]
+
+
+@router.get('/leads/stats', response_model=LeadOutreachStats)
+async def outreach_stats(
+    since: datetime | None = None,
+    user: CurrentUser = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> LeadOutreachStats:
+    """How the user's outreach is doing: contacted, replied, positive, opted out.
+
+    Declared before `/leads/{lead_id}`, or "stats" would be read as a lead id.
+    """
+    return LeadOutreachStats(**await leads_repo.outreach_stats(db, user_id=user.user_id, since=since))
 
 
 @router.post('/leads/verify', response_model=LeadVerifyResult, dependencies=[Depends(rate_limit('lead_ai', 30, 60))])

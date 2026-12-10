@@ -1,6 +1,6 @@
 # 14 — Draft quality blind test
 
-*Status 2026-10-24. Tests the claim "research quality is the product" (docs/01). Not yet run.*
+*Status 2026-12-10. Tests the claim "research quality is the product" (docs/01). Not yet run. Every step except drafting in the app and rating is scripted: `webserver/scripts/blind_test.py`.*
 
 **Legend:** Baseline = the manual workaround a rep would use without Clonet: ChatGPT given the same lead facts. Pair = one lead with two drafts (Clonet's and the baseline's). Rater = a sales rep who judges drafts without knowing which system wrote them. Blind = raters see "draft 1 / draft 2" in random order. Sendable unedited = the rater would send it as written.
 
@@ -22,16 +22,28 @@ Between 50% and 60% on H1 is "inconclusive", not a win. Do not shade it.
 
 1. **Leads:** 20 real leads from the pilot backlog (or a realistic list if the pilot is not ready). Mix: 10 with a company web presence, 10 thin (name + company only). Thin leads are where the docs say Clonet must still work.
 2. **Same inputs for both sides:** the lead's name, company and email, and the research notes Clonet found. The baseline gets exactly that text pasted into ChatGPT with the prompt in the next section. This isolates the *drafting*, not just the research. Run a second pass where the baseline gets **no** research (name and company only) to see how much the research adds.
-3. **Collect Clonet drafts:** run Enrich, then Draft for each lead. Copy the subject and body from the Inbox card. Reject nothing; do not regenerate.
-4. **Collect baseline drafts:** one attempt each, no editing, no regenerating.
-5. **Build the blind sheet:**
+3. **Collect Clonet drafts:** in the app, run Enrich, then Draft for each lead. Reject nothing; do not regenerate. Then export them, with the facts each was written from:
    ```bash
    cd webserver
-   python3 scripts/make_blind_sheet.py --clonet clonet_drafts.csv --baseline baseline_drafts.csv --out blind_run1
+   uv run python scripts/blind_test.py export --user-email you@company.com --out blind
    ```
-   Both CSVs need columns `lead_id,subject,body`. Give raters only `blind_run1/rater_sheet.csv`. Keep `answer_key.csv` private until all sheets are back.
+   Fill the `segment` column of `blind/lead_facts.csv` with `rich` or `thin`.
+4. **Collect baseline drafts:** one attempt each, no editing, no regenerating. The script sends the exact prompt below through OpenRouter (default `openai/gpt-4o-mini`, standing in for ChatGPT; change with `--model`):
+   ```bash
+   uv run python scripts/blind_test.py baseline --facts blind/lead_facts.csv --out blind/baseline_drafts.csv
+   uv run python scripts/blind_test.py baseline --facts blind/lead_facts.csv --out blind/baseline_noresearch.csv --no-research
+   ```
+5. **Build the blind sheet:**
+   ```bash
+   uv run python scripts/make_blind_sheet.py --clonet blind/clonet_drafts.csv --baseline blind/baseline_drafts.csv --out blind/run1
+   ```
+   Give raters only `blind/run1/rater_sheet.csv`. Keep `answer_key.csv` private until all sheets are back. For the ablation, build a second sheet with `baseline_noresearch.csv`.
 6. **Raters:** 5 sales reps, none of whom wrote either set. Each rates all 20 pairs independently, no talking. That gives 100 ratings.
-7. **Score:** join the sheets to the key; compute the three measures per hypothesis.
+7. **Score:** prints H1–H3 against the thresholds above, overall and per segment, and the row of the decision table that applies:
+   ```bash
+   uv run python scripts/blind_test.py score --key blind/run1/answer_key.csv --facts blind/lead_facts.csv blind/rater_*.csv
+   ```
+   The `blind/` folder holds real lead data: it is gitignored; delete it when done.
 
 ## Baseline prompt (identical for every lead)
 
