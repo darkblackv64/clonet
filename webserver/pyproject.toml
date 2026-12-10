@@ -11,7 +11,7 @@ dependencies = [
     "httpx>=0.28.1",
     "dnspython>=2.6.0",
     "markdownify>=1.2.0",
-    "deepagents>=0.2.6",
+    "deepagents>=0.7.46",
     "python-dotenv>=1.0.0",
     # FastAPI server
     "fastapi>=0.165.2",
