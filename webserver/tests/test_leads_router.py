@@ -201,6 +201,32 @@ class TestConvertAndDelete:
             await leads_router.get_lead(lead.id, user=a, db=db)
         assert exc.value.status_code == 404
 
+    async def test_delete_cancels_the_leads_pending_approvals(self, db):
+        """The audit FK is SET NULL, so an unsent draft's approval card stayed
+        confirmable (and would still send) after its lead was deleted."""
+        from database.repositories import crm_audit as crm_audit_repo
+
+        a = await _user(db)
+        lead = await _lead(db, a)
+        row = await crm_audit_repo.create_pending(
+            db, user_id=a.user_id, provider='gmail', action='send_email',
+            payload={'to': 'x@example.com'}, lead_id=lead.id,
+        )
+        await leads_router.delete_lead(lead.id, user=a, db=db)
+        after = await crm_audit_repo.get_for_user(db, audit_id=row.id, user_id=a.user_id)
+        await db.refresh(after)
+        assert after.status == 'cancelled'
+
+    async def test_do_not_contact_lead_cannot_be_deleted(self, db):
+        """Deleting the row dropped the opt-out: re-importing the CSV re-added the lead."""
+        a = await _user(db)
+        lead = await _lead(db, a)
+        await leads_router.do_not_contact(lead.id, user=a, db=db)
+        with pytest.raises(HTTPException) as exc:
+            await leads_router.delete_lead(lead.id, user=a, db=db)
+        assert exc.value.status_code == 409
+        assert (await leads_router.get_lead(lead.id, user=a, db=db)).status == 'do_not_contact'
+
 
 class TestVerifyRobustness:
     async def test_a_failing_check_leaves_that_lead_new_and_the_batch_continues(self, db):
