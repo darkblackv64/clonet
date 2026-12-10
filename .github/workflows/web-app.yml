@@ -1,6 +1,7 @@
 name: web-app
 
 on:
+  workflow_dispatch:   # manual "Run workflow" button
   push:
     branches: [main]
     paths: ['sales-frontend/**', '.github/workflows/web-app.yml']

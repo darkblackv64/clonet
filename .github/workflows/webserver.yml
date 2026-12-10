@@ -1,6 +1,7 @@
 name: webserver
 
 on:
+  workflow_dispatch:   # manual "Run workflow" button
   push:
     branches: [main]
     paths: ['webserver/**', '.github/workflows/webserver.yml']

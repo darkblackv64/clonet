@@ -1,6 +1,7 @@
 name: landing
 
 on:
+  workflow_dispatch:   # manual "Run workflow" button
   push:
     branches: [main]
     paths: ['clonet-landing/**', '.github/workflows/landing.yml']
