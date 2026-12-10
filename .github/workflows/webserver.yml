@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - run: uv sync --frozen --extra dev
       # Real-bug rules only (undefined names, unused imports/variables, syntax errors).
       # The full ruleset in pyproject.toml still has ~1.5k style findings; see ROADMAP.md.
@@ -44,7 +44,7 @@ jobs:
       TEST_DATABASE_URL: postgresql+asyncpg://postgres:test@localhost:5432/clonet_test
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - name: Install dependencies
         run: uv sync --frozen --extra dev
       - name: Build test database from migrations
