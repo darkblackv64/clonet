@@ -39,6 +39,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from auth import CurrentUser
 from auth import get_current_user
 from database import get_db
+from database.repositories import crm_audit as crm_audit_repo
 from database.repositories import lead_messages as lead_messages_repo
 from database.repositories import leads as leads_repo
 from models import DealResponse
@@ -370,6 +371,16 @@ async def delete_lead(
     user: CurrentUser = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> None:
-    deleted = await leads_repo.delete_for_user(db, lead_id=lead_id, user_id=user.user_id)
-    if not deleted:
+    lead = await leads_repo.get_for_user(db, lead_id=lead_id, user_id=user.user_id)
+    if lead is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Lead not found')
+    # The do_not_contact row IS the suppression list: CSV import skips emails
+    # already in the backlog, so deleting it would let the next import bring
+    # back someone who asked not to be contacted.
+    if lead.status == 'do_not_contact':
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail='Do-not-contact leads are kept so a later import never contacts them again.',
+        )
+    await crm_audit_repo.cancel_pending_for_lead(db, lead_id=lead_id, user_id=user.user_id)
+    await leads_repo.delete_for_user(db, lead_id=lead_id, user_id=user.user_id)

@@ -146,6 +146,31 @@ async def cancel_if_pending(
     )
 
 
+async def cancel_pending_for_lead(db: AsyncSession, *, lead_id: UUID, user_id: UUID) -> int:
+    """Cancel every still-pending proposal tied to a lead; return how many.
+
+    Used before deleting a lead: the FK is ON DELETE SET NULL, so without
+    this its pending approval cards (e.g. an unsent email draft) would stay
+    confirmable after the lead is gone. Same `status = 'pending'` guard as
+    `_atomic_transition_from_pending`, so a send already claimed by a
+    concurrent "Confirm" is left alone. Does not commit: the caller commits
+    together with the delete.
+    """
+    stmt = (
+        update(CrmAuditLog)
+        .where(
+            and_(
+                CrmAuditLog.lead_id == lead_id,
+                CrmAuditLog.user_id == user_id,
+                CrmAuditLog.status == 'pending',
+            )
+        )
+        .values(status='cancelled', updated_at=datetime.now(timezone.utc))
+    )
+    result = await db.execute(stmt)
+    return result.rowcount or 0
+
+
 async def update_payload_if_pending(
     db: AsyncSession,
     *,

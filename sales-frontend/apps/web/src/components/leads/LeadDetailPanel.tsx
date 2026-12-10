@@ -7,6 +7,7 @@ import {
   Loader2,
   RefreshCw,
   Sparkles,
+  Trash2,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -15,6 +16,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ConfirmationCard } from "@/components/chat";
 import { useSidebar } from "@/components/layout";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { SkeletonText } from "@/components/ui/skeleton";
 import { apiClient } from "@/lib/api-client";
@@ -51,6 +53,7 @@ export function LeadDetailPanel({ leadId, onClose }: LeadDetailPanelProps) {
   const [isDrafting, setIsDrafting] = useState<"initial" | "followup" | null>(null);
   const [isConverting, setIsConverting] = useState(false);
   const [isCheckingReplies, setIsCheckingReplies] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const load = useCallback(async () => {
     setError(null);
@@ -119,6 +122,20 @@ export function LeadDetailPanel({ leadId, onClose }: LeadDetailPanelProps) {
       setError(err instanceof Error ? err.message : "Failed to check for replies");
     } finally {
       setIsCheckingReplies(false);
+    }
+  }
+
+  async function handleDelete() {
+    setError(null);
+    try {
+      await apiClient.leads.delete(leadId);
+      setConfirmDelete(false);
+      // In the backlog drawer, closing also reloads the list.
+      if (onClose) onClose();
+      else router.push("/backlog");
+    } catch (err) {
+      setConfirmDelete(false);
+      setError(err instanceof Error ? err.message : "Failed to delete lead");
     }
   }
 
@@ -220,10 +237,33 @@ export function LeadDetailPanel({ leadId, onClose }: LeadDetailPanelProps) {
               Do not contact
             </Button>
           )}
+          {/* Do-not-contact leads stay: they are what stops a re-import from
+              contacting the person again (the API refuses too). */}
+          {lead.status !== "do_not_contact" && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setConfirmDelete(true)}
+              aria-label="Delete lead"
+            >
+              <Trash2 size={12} />
+              Delete
+            </Button>
+          )}
         </div>
       </div>
 
       {error && <ErrorBanner message={error} className="mb-4" />}
+
+      <ConfirmDialog
+        open={confirmDelete}
+        title="Delete this lead?"
+        message="Its drafts and message history are deleted too. A deal created from it stays. To stop contacting someone instead, use Do not contact."
+        confirmLabel="Delete lead"
+        variant="danger"
+        onConfirm={handleDelete}
+        onCancel={() => setConfirmDelete(false)}
+      />
 
       <section className="mb-6 rounded-xl border border-[var(--border-default)] bg-[var(--bg-secondary)] p-4">
         <div className="flex items-center justify-between mb-2">
