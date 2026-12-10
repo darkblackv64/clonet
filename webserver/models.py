@@ -236,6 +236,17 @@ class LeadImportResult(BaseModel):
     total_rows: int = 0
 
 
+class LeadOutreachStats(BaseModel):
+    """Outreach results, counted per lead. Every count is a subset of `contacted`."""
+    contacted: int
+    replied: int
+    positive: int
+    negative: int
+    opted_out: int
+    bounced: int
+    followups_sent: int
+
+
 class LeadVerifyResult(BaseModel):
     """Outcome of running verification over one batch of leads."""
     checked: int

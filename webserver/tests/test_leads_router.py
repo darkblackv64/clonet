@@ -310,3 +310,43 @@ class TestDraftProviderErrors:
             with pytest.raises(HTTPException) as err:
                 await leads_router.draft_for_lead(lead.id, LeadDraftRequest(kind='initial'), user=a, db=db)
         assert err.value.status_code == 502
+
+
+class TestOutreachStats:
+    async def test_counts_only_sent_outreach_and_real_replies(self, db):
+        """Rates must be honest: drafts don't count as contacted, and a lead
+        converted by hand without replying is not a positive reply."""
+        from database.repositories import lead_messages as msgs
+
+        a, other = await _user(db), await _user(db)
+
+        async def lead_with(status=None, *, sent=True, reply=False, followups=0, owner=a):
+            lead = await _lead(db, owner)
+            if sent:
+                await msgs.create(db, user_id=owner.user_id, lead_id=lead.id, direction='outbound',
+                                  kind='initial', body='hi', status='sent')
+            for _ in range(followups):
+                await msgs.create(db, user_id=owner.user_id, lead_id=lead.id, direction='outbound',
+                                  kind='followup', body='bump', status='sent')
+            if reply:
+                await msgs.create(db, user_id=owner.user_id, lead_id=lead.id, direction='inbound',
+                                  kind='reply', body='re', status='received')
+            if status:
+                await leads_repo.update_status(db, lead=lead, status=status)
+            return lead
+
+        await lead_with('sent', followups=2)                  # contacted, no reply yet
+        await lead_with('converted', reply=True)              # positive reply
+        await lead_with('awaiting_decision', reply=True)      # polite no
+        await lead_with('do_not_contact', reply=True)         # opt-out
+        await lead_with('replied', reply=True)                # unclear reply
+        await lead_with('bounced')                            # bounced
+        await lead_with('converted')                          # converted by hand, never replied
+        await lead_with('pending_approval', sent=False)       # draft only: not contacted
+        await lead_with('converted', reply=True, owner=other) # someone else's lead
+
+        stats = await leads_router.outreach_stats(user=a, db=db)
+        assert stats.model_dump() == {
+            'contacted': 7, 'replied': 4, 'positive': 1, 'negative': 2,
+            'opted_out': 1, 'bounced': 1, 'followups_sent': 2,
+        }

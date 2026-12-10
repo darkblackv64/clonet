@@ -11,11 +11,13 @@ from typing import Optional
 from uuid import UUID
 
 from sqlalchemy import delete
+from sqlalchemy import func
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from database.models import Lead
+from database.models import LeadMessage
 
 
 async def create(
@@ -280,3 +282,68 @@ async def delete_for_user(db: AsyncSession, *, lead_id: UUID, user_id: UUID) -> 
     result = await db.execute(stmt)
     await db.commit()
     return result.rowcount > 0
+
+
+# Lead statuses that mean "the reply was a no" once the reply rules have run:
+# opt-out -> do_not_contact, a polite no -> awaiting_decision (then closed or
+# do_not_contact after the user decides).
+_NEGATIVE_STATUSES = ('do_not_contact', 'awaiting_decision', 'closed')
+
+
+async def outreach_stats(db: AsyncSession, *, user_id: UUID, since: Optional[datetime] = None) -> dict[str, int]:
+    """Results of the user's outreach, counted per lead.
+
+    contacted = leads with a SENT first email (drafts and cancelled sends
+    don't count). Every other number is a subset of contacted, so the rates
+    are honest: a lead converted by hand without ever replying is not a
+    positive reply. `since` limits to leads first contacted on/after it.
+    """
+    first_sent = (
+        select(LeadMessage.lead_id, func.min(LeadMessage.updated_at).label('sent_at'))
+        .where(
+            LeadMessage.user_id == user_id,
+            LeadMessage.direction == 'outbound',
+            LeadMessage.kind == 'initial',
+            LeadMessage.status == 'sent',
+        )
+        .group_by(LeadMessage.lead_id)
+        .subquery()
+    )
+    replied = (
+        select(LeadMessage.lead_id)
+        .where(LeadMessage.user_id == user_id, LeadMessage.direction == 'inbound')
+        .distinct()
+        .subquery()
+    )
+    followups = (
+        select(LeadMessage.lead_id, func.count().label('n'))
+        .where(
+            LeadMessage.user_id == user_id,
+            LeadMessage.direction == 'outbound',
+            LeadMessage.kind == 'followup',
+            LeadMessage.status == 'sent',
+        )
+        .group_by(LeadMessage.lead_id)
+        .subquery()
+    )
+    has_reply = replied.c.lead_id.is_not(None)
+    stmt = (
+        select(
+            func.count().label('contacted'),
+            func.count().filter(has_reply).label('replied'),
+            func.count().filter(has_reply, Lead.status == 'converted').label('positive'),
+            func.count().filter(has_reply, Lead.status.in_(_NEGATIVE_STATUSES)).label('negative'),
+            func.count().filter(Lead.status == 'do_not_contact').label('opted_out'),
+            func.count().filter(Lead.status == 'bounced').label('bounced'),
+            func.coalesce(func.sum(followups.c.n), 0).label('followups_sent'),
+        )
+        .select_from(first_sent)
+        .join(Lead, Lead.id == first_sent.c.lead_id)
+        .outerjoin(replied, replied.c.lead_id == Lead.id)
+        .outerjoin(followups, followups.c.lead_id == Lead.id)
+        .where(Lead.user_id == user_id)
+    )
+    if since is not None:
+        stmt = stmt.where(first_sent.c.sent_at >= since)
+    row = (await db.execute(stmt)).one()
+    return {k: int(v or 0) for k, v in row._mapping.items()}

@@ -7,6 +7,7 @@ import { CsvFormatHint } from "@/components/leads/CsvFormatHint";
 import { CsvImportButton } from "@/components/leads/CsvImportButton";
 import { LeadDetailPanel } from "@/components/leads/LeadDetailPanel";
 import { LeadStatusBadge } from "@/components/leads/LeadStatusBadge";
+import { OutreachStats } from "@/components/leads/OutreachStats";
 import { MainContent } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Drawer } from "@/components/ui/Drawer";
@@ -151,6 +152,8 @@ export default function BacklogPage() {
         </div>
         <CsvImportButton onImported={setImportSummary} />
       </div>
+
+      <OutreachStats refreshKey={leads} />
 
       <CsvFormatHint />
 

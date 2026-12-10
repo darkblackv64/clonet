@@ -18,6 +18,7 @@ This folder is a snapshot of everything decided, scoped, and researched on Clone
 14. `14-draft-quality-blind-test.md` — blind test protocol for "research quality is the product"
 15. `15-developer-usage-knowledge.md` — how to run, test and extend Clonet; the "not connected" reconnect contract
 16. `16-self-hosting.md` — database, env, OAuth apps and hardening checklist for running your own instance
+17. `17-first-outreach-run.md` — first 20–50 real sends: targets set beforehand, domain safety, reading the results
 
 Code-side entry points: the repo `README.md`, `CONTRIBUTING.md` and `ROADMAP.md` (open work).
 

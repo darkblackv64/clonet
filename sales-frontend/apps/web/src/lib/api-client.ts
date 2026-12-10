@@ -24,6 +24,7 @@ import type {
   LeadMessage,
   LeadMessageKind,
   LeadReplyCheckResult,
+  LeadOutreachStats,
   LeadVerifyResult,
   LeadWithMessages,
   OrgFunction,
@@ -455,6 +456,9 @@ export const apiClient = {
     },
     get(leadId: string): Promise<LeadWithMessages> {
       return request(`/api/v1/leads/${leadId}`);
+    },
+    stats(): Promise<LeadOutreachStats> {
+      return request("/api/v1/leads/stats");
     },
     verify(): Promise<LeadVerifyResult> {
       return request("/api/v1/leads/verify", { method: "POST" });

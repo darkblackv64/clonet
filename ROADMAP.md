@@ -16,7 +16,8 @@ What is known to be missing or weak, grouped so each item belongs to exactly one
 ## 2. Lead pipeline quality
 
 - [ ] **Prioritization is a placeholder** (oldest untouched lead + basic ICP fit). Needs real backlog data to design a better score.
-- [ ] **Draft-quality evidence.** "Research quality is the product" is unproven; run the blind test in [docs/14](docs/14-draft-quality-blind-test.md) and record results.
+- [ ] **Draft-quality evidence.** "Research quality is the product" is unproven; run the blind test in [docs/14](docs/14-draft-quality-blind-test.md) (scripted: `scripts/blind_test.py`) and record results.
+- [ ] **First real outreach run.** Send 20–50 real emails following [docs/17](docs/17-first-outreach-run.md) and record reply and positive rates against targets set beforehand.
 - [ ] **Fallback engagement signals** in priority order: UTM-tagged link clicks, calendar-link clicks, reply intent, bounces (open tracking is ~49% false positives under MPP). See [docs/10](docs/10-technical-landscape-enrichment-signals.md).
 - [ ] LinkedIn as a channel is **deliberately not built** (legal precedent, doc 10). Do not add scraping.
 
