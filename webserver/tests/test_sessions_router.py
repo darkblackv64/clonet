@@ -74,7 +74,6 @@ async def test_other_users_session_is_404_for_every_operation(db):
     s = await sessions_router.create_session(None, user=owner, db=db)
     for coro in (
         sessions_router.get_session(s.id, user=intruder, db=db),
-        sessions_router.list_session_messages(s.id, user=intruder, db=db),
         sessions_router.update_session(s.id, SessionUpdate(title='x'), user=intruder, db=db),
         sessions_router.delete_session(s.id, user=intruder, db=db),
     ):

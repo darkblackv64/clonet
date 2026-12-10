@@ -1,6 +1,5 @@
 export { IntegrationBanner } from "./IntegrationBanner";
 export { IntegrationCard } from "./IntegrationCard";
-export { IntegrationCards } from "./IntegrationCards";
 export { IntegrationIcon } from "./IntegrationIcon";
 export { Logo } from "./Logo";
 export { MainInput } from "./MainInput";

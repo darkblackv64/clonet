@@ -3,36 +3,12 @@ from typing import Optional
 
 import httpx
 from pydantic import BaseModel
-from pydantic import Field
 
 from integrations.hubspot.auth import HubSpotCredentials
 from integrations.hubspot.auth import hubspot_auth_manager
 
 # HubSpot API base URL
 HUBSPOT_API_BASE = 'https://api.hubapi.com'
-
-
-class ContactProperties(BaseModel):
-    """HubSpot contact properties."""
-
-    email: str
-    firstname: Optional[str] = None
-    lastname: Optional[str] = None
-    phone: Optional[str] = None
-    company: Optional[str] = None
-    jobtitle: Optional[str] = None
-    lifecyclestage: Optional[str] = None
-
-
-class ContactCreate(BaseModel):
-    """Request model for creating a contact."""
-
-    email: str
-    first_name: str = Field(..., alias='firstname')
-    last_name: str = Field(..., alias='lastname')
-    company: Optional[str] = None
-    phone: Optional[str] = None
-    job_title: Optional[str] = Field(None, alias='jobtitle')
 
 
 class ContactResponse(BaseModel):
@@ -49,17 +25,6 @@ class ContactResponse(BaseModel):
     created_at: Optional[str] = None
     updated_at: Optional[str] = None
     raw_data: Optional[dict] = None
-
-
-class DealProperties(BaseModel):
-    """HubSpot deal properties."""
-
-    dealname: str
-    amount: Optional[str] = None
-    dealstage: Optional[str] = None
-    pipeline: Optional[str] = None
-    closedate: Optional[str] = None
-    hubspot_owner_id: Optional[str] = None
 
 
 class DealCreate(BaseModel):
@@ -100,13 +65,6 @@ class CompanyResponse(BaseModel):
     country: Optional[str] = None
     created_at: Optional[str] = None
     raw_data: Optional[dict] = None
-
-
-class SearchResult(BaseModel):
-    """Generic search result model."""
-
-    total: int
-    results: list[dict]
 
 
 class HubSpotAPIError(Exception):

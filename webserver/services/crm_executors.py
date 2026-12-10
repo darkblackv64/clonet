@@ -79,9 +79,6 @@ _WRITE_TOOLS: dict[tuple[str, str], Any] = {
 }
 
 
-SUPPORTED_ACTIONS: list[tuple[str, str]] = sorted(_WRITE_TOOLS.keys())
-
-
 def is_supported(provider: str, action: str) -> bool:
     """Whether (provider, action) has a registered executor."""
     return (provider, action) in _WRITE_TOOLS

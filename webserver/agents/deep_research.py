@@ -95,18 +95,13 @@ def deep_research(query: str) -> str:
     return str(last_message)
 
 
-def create_deep_research_tool():
-    """Create the deep research tool. Returns the deep_research tool function."""
-    return deep_research
-
-
 # ---------------------------------------------------------------------------
 # Module relationship (for maintainers)
 # ---------------------------------------------------------------------------
 # This file is the BRIDGE: orchestrator imports agents.deep_research and uses
 # the tool; this module imports from the deep_research/ package (prompts,
-# tools). The deep_research/ directory holds the real implementation; both
-# this file and deep_research/agent.py use it. Do not remove either side.
+# tools). The deep_research/research_agent package holds the prompts and
+# tools; this file builds the agent the app actually runs.
 # ---------------------------------------------------------------------------
 
 

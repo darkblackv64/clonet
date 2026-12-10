@@ -246,19 +246,6 @@ async def mark_failed(
     return row
 
 
-async def mark_cancelled(
-    db: AsyncSession,
-    *,
-    row: CrmAuditLog,
-) -> CrmAuditLog:
-    """Flip a pending row to status='cancelled'."""
-    row.status = 'cancelled'
-    row.updated_at = datetime.now(timezone.utc)
-    await db.commit()
-    await db.refresh(row)
-    return row
-
-
 async def count_executed_outreach_since(
     db: AsyncSession, *, user_id: UUID, since: datetime
 ) -> int:

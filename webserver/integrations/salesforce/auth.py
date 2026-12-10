@@ -14,7 +14,6 @@ from services import oauth_state
 # Salesforce OAuth2 configuration
 SALESFORCE_AUTH_URL = 'https://login.salesforce.com/services/oauth2/authorize'
 SALESFORCE_TOKEN_URL = 'https://login.salesforce.com/services/oauth2/token'
-SALESFORCE_REVOKE_URL = 'https://login.salesforce.com/services/oauth2/revoke'
 
 # Required scopes for CRM operations
 SALESFORCE_SCOPES = [

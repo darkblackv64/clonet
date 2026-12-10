@@ -103,24 +103,6 @@ async def get_session(
     )
 
 
-@router.get('/sessions/{session_id}/messages', response_model=list[MessageResponse])
-async def list_session_messages(
-    session_id: UUID,
-    user: CurrentUser = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db),
-) -> list[MessageResponse]:
-    """List messages for a session (oldest first). 404 if the session isn't the user's."""
-    session_row = await sessions_repo.get_for_user(
-        db,
-        session_id=session_id,
-        user_id=user.user_id,
-    )
-    if session_row is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Session not found')
-    messages = await messages_repo.list_for_session(db, session_id=session_row.id)
-    return [MessageResponse.model_validate(m) for m in messages]
-
-
 @router.patch('/sessions/{session_id}', response_model=SessionResponse)
 async def update_session(
     session_id: UUID,

@@ -1,7 +1,6 @@
 export { ToolCallBox } from "./ToolCallBox";
 export { SubAgentCard } from "./SubAgentCard";
 export { MarkdownContent } from "./MarkdownContent";
-export { ArtifactCanvas } from "./ArtifactCanvas";
 export { AssistantTextBubble } from "./AssistantTextBubble";
 export { ConfirmationCard } from "./ConfirmationCard";
 export { ChatView } from "./ChatView";
@@ -15,5 +14,4 @@ export { ChatColumnHeader } from "./ChatColumnHeader";
 export { ChatLanding } from "./ChatLanding";
 export { StatusDot } from "./StatusDot";
 export type { ChatViewProps } from "./ChatView";
-export type { Artifact } from "./ArtifactCanvas";
 export type { MemoryStatus } from "./MemoryBanner";

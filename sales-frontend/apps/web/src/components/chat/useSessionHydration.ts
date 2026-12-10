@@ -2,18 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { apiClient } from "@/lib/api-client";
 import type { DeepAgentMessage } from "@/lib/deep-agent-types";
-import { getSupabaseClient } from "@/lib/supabase/client";
 import type { Message, SessionWithMessages } from "@/lib/types";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-
-async function _authHeaders(): Promise<Record<string, string>> {
-  const supabase = getSupabaseClient();
-  const { data } = await supabase.auth.getSession();
-  const token = data.session?.access_token;
-  return token ? { Authorization: `Bearer ${token}` } : {};
-}
 
 export function messageToDeepAgent(message: Message): DeepAgentMessage {
   return {
@@ -64,15 +55,8 @@ export function useSessionHydration({
     setIsHydrating(true);
     const run = async () => {
       try {
-        const headers = await _authHeaders();
-        const response = await fetch(
-          `${API_URL}/api/v1/chat/sessions/${sessionId}`,
-          { headers }
-        );
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-        const data: SessionWithMessages = await response.json();
+        // The shared client adds auth and sends an expired login to /login.
+        const data = await apiClient.sessions.get(sessionId);
         if (cancelled) return;
         onLoadedRef.current(data);
       } catch (error) {

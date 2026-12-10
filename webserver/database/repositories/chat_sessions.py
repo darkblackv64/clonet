@@ -101,21 +101,6 @@ async def update_title(db: AsyncSession, *, session_row: ChatSession, title: str
     return session_row
 
 
-async def set_summary(
-    db: AsyncSession,
-    *,
-    session_row: ChatSession,
-    summary: str,
-    summary_through_count: int,
-) -> ChatSession:
-    """Persist a (re)generated rolling summary and its high-water mark."""
-    session_row.summary = summary
-    session_row.summary_through_count = summary_through_count
-    await db.commit()
-    await db.refresh(session_row)
-    return session_row
-
-
 async def delete_for_user(
     db: AsyncSession,
     *,
