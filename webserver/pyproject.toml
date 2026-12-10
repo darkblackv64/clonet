@@ -28,7 +28,7 @@ dependencies = [
     "asyncpg>=0.29.0",
     "pyjwt[crypto]>=2.8.0",
     "apscheduler>=3.11.3",
-    "slack-sdk>=3.40.0",
+    "slack-sdk>=3.49.0",
     # slack_sdk's Socket Mode client (integrations/slack/socket_mode.py) needs it.
     "aiohttp>=3.13.3",
     "phonenumbers>=9.0.41",
