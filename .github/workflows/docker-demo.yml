@@ -1,0 +1,48 @@
+name: docker-demo
+
+# Keeps the README's one-command start honest: build the images, bring the
+# demo stack up, and check it answers. Runs when anything it builds changes.
+on:
+  workflow_dispatch:   # manual "Run workflow" button
+  push:
+    branches: [main]
+    paths: ['docker-compose.yml', 'webserver/**', 'sales-frontend/**', 'demo/**', '.github/workflows/docker-demo.yml']
+  pull_request:
+    paths: ['docker-compose.yml', 'webserver/**', 'sales-frontend/**', 'demo/**', '.github/workflows/docker-demo.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and start
+        run: docker compose up --build -d
+      - name: Wait for API and app
+        run: |
+          for i in $(seq 1 90); do
+            if curl -sf http://127.0.0.1:8100/api/v1/health >/dev/null && \
+               curl -sf -o /dev/null http://localhost:3100/login; then echo ready; exit 0; fi
+            sleep 2
+          done
+          docker compose logs; exit 1
+      - name: Smoke checks
+        run: |
+          set -e
+          docker compose logs db | grep -q "demo database ready"
+          # Signed-out visit to an app page goes to the login page.
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3100/backlog)" = 307
+          # The stand-in login signs in the demo user and the API accepts its token.
+          TOKEN=$(curl -sf -X POST 'http://127.0.0.1:54321/auth/v1/token?grant_type=password' \
+            -H 'Content-Type: application/json' \
+            -d '{"email":"demo@example.com","password":"demo-password"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+          curl -sf http://127.0.0.1:8100/api/v1/leads -H "Authorization: Bearer $TOKEN" | python3 -c 'import json,sys; rows=json.load(sys.stdin); assert len(rows) >= 5, rows; print(len(rows), "seeded leads")'
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Stop
+        if: always()
+        run: docker compose down -v

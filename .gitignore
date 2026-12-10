@@ -249,3 +249,6 @@ pnpm-debug.log*
 
 # Local backups
 *.bak
+
+# README GIF frames (demo/record_gif.mjs); only the finished GIF is committed
+demo/.gif-frames/

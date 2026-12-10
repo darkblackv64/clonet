@@ -2,6 +2,10 @@
 
 **An open-source outreach agent for business developers, where a person approves every send.**
 
+![Import a backlog, review the drafted email, approve it](docs/screenshots/walkthrough.gif)
+
+<sub>Recorded from the local demo (`docker compose up`); every name and address is invented.</sub>
+
 Clonet works on top of a sales backlog you already have (a CSV, a CRM export). It verifies and researches each lead, decides who to contact next, drafts the email, and then **waits for a person to approve it**. When a lead replies, Clonet reads the reply, pauses or stops the lead when the answer is "no", and turns real conversations into projects your team can work together.
 
 It is **not a CRM**, and the approval step is not a trial phase that gets switched off later. It is the core design rule of the product.
@@ -17,7 +21,7 @@ It is **not a CRM**, and the approval step is not a trial phase that gets switch
 1. [What it does](#what-it-does)
 2. [How it works](#how-it-works)
 3. [Screenshots](#screenshots)
-4. [Try it in 2 minutes (no accounts)](#try-it-in-2-minutes-no-accounts)
+4. [Try it in one command (no accounts)](#try-it-in-one-command-no-accounts)
 5. [Run it with your own accounts](#run-it-with-your-own-accounts)
 6. [Configuration](#configuration)
 7. [Repository layout](#repository-layout)
@@ -174,15 +178,18 @@ All data shown is invented (`example.com` addresses). You can run this exact vie
 **Sign-in**
 ![Sign in](docs/screenshots/01-login.png)
 
-## Try it in 2 minutes (no accounts)
+## Try it in one command (no accounts)
 
 ```bash
-demo/run_demo.sh start      # fake data, local Postgres, no API keys
+git clone https://github.com/darkblackv64/clonet.git && cd clonet
+docker compose up --build    # first run builds the images: a few minutes
 # open http://localhost:3100 and sign in with demo@example.com / demo-password
-demo/run_demo.sh stop
+docker compose down -v       # stop and delete the demo data
 ```
 
-Needs Docker, [uv](https://docs.astral.sh/uv/), Node 22+ and pnpm. Chat, Enrich and Draft need a real LLM key, so they fail in the demo. Details: [demo/README.md](demo/README.md).
+Only needs Docker. It runs the real API and app on **fake data**, with a stand-in for the login service, all bound to localhost. Chat, Enrich and Draft call an LLM: put `OPENROUTER_API_KEY=...` in a `.env` file next to `docker-compose.yml` to try them, or they show an auth error. Details: [demo/README.md](demo/README.md).
+
+Prefer no Docker images? `demo/run_demo.sh start` runs the same demo from source (needs Docker for Postgres, uv, Node 22+ and pnpm).
 
 ## Run it with your own accounts
 
@@ -201,9 +208,11 @@ cd webserver && uv sync && uv run uvicorn main:app --reload --port 8000
 # 4. App → http://localhost:3000
 cd ../sales-frontend/apps/web && pnpm install && pnpm dev
 
-# 5. First user: there is no sign-up page yet. In Supabase: Authentication → Users → Add user
-#    (email + password, tick "Auto confirm user"), then sign in.
+# 5. First user: open http://localhost:3000/signup and create an account
+#    (Supabase emails a confirmation link unless "Confirm email" is off).
 ```
+
+Anyone who can reach your Supabase project can create an account, with or without the sign-up page. To make an instance private, turn sign-ups off in Supabase; see [SETUP.md](SETUP.md#sign-up-and-password-reset).
 
 To run it in production, see [docs/16-self-hosting.md](docs/16-self-hosting.md).
 

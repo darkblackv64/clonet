@@ -1,0 +1,10 @@
+# Never bake keys into an image: config comes from the environment at run time.
+.env
+.env.*
+.venv
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.mypy_cache
+*.egg-info
+tests

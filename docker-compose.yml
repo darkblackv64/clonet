@@ -1,0 +1,83 @@
+# Try Clonet with ONE command, on fake data, with no accounts:
+#
+#   docker compose up --build        # first run builds images: a few minutes
+#   open http://localhost:3100       # sign in: demo@example.com / demo-password
+#   docker compose down -v           # stop and delete the demo data
+#
+# Chat, Enrich and Draft call an LLM. To try them, put a real key in a .env
+# file next to this one (OPENROUTER_API_KEY=..., optional TAVILY_API_KEY=...)
+# before `up`. Without one, those buttons show an auth error; everything
+# else works on the seeded data.
+#
+# This is the DEMO stack: the login service is a stand-in with one hard-coded
+# user, and every port is bound to 127.0.0.1. It is not a production setup;
+# for that, see SETUP.md and docs/16-self-hosting.md.
+
+name: clonet-demo
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: clonet_demo
+    volumes:
+      - ./webserver/migrations:/clonet/migrations:ro
+      - ./webserver/scripts/auth_standins.sql:/clonet/scripts/auth_standins.sql:ro
+      - ./demo/seed.sql:/clonet/seed.sql:ro
+      - ./demo/docker/init-db.sh:/docker-entrypoint-initdb.d/10-clonet.sh:ro
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "clonet_demo"]
+      interval: 2s
+      retries: 30
+
+  auth:
+    # Stand-in for Supabase login (demo/mock_auth_server.py); reuses the API
+    # image for its Python + JWT libraries.
+    build: ./webserver
+    image: clonet-demo-api
+    command: ["python", "/demo/mock_auth_server.py"]
+    environment:
+      AUTH_HOST: 0.0.0.0
+      AUTH_PORT: "54321"
+    volumes:
+      - ./demo/mock_auth_server.py:/demo/mock_auth_server.py:ro
+    ports:
+      - "127.0.0.1:54321:54321"
+
+  api:
+    build: ./webserver
+    image: clonet-demo-api
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:demo@db:5432/clonet_demo
+      SUPABASE_URL: http://auth:54321
+      FRONTEND_URL: http://localhost:3100
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-demo-placeholder-not-a-real-key}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+    ports:
+      - "127.0.0.1:8100:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./sales-frontend/apps/web
+      args:
+        # The browser runs on your machine, so these are host addresses.
+        NEXT_PUBLIC_API_URL: http://localhost:8100
+        NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: demo-anon-key
+    environment:
+      # The web server itself runs in a container, where "localhost" is the
+      # container: it reaches the login service by its compose name instead.
+      SUPABASE_INTERNAL_URL: http://auth:54321
+    ports:
+      - "127.0.0.1:3100:3000"
+    depends_on:
+      - api
+      - auth
+
+volumes:
+  db-data:

@@ -5,9 +5,14 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 import {
   AuthErrorMessage,
+  AuthLink,
+  AuthNotice,
+  AuthShell,
+  AuthSubmit,
   LabeledInput,
-  LoginBrand,
+  SIGNUP_ENABLED,
 } from "@/components/auth";
+import { safeNextPath } from "@/lib/safe-next";
 import { getSupabaseClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -21,7 +26,10 @@ export default function LoginPage() {
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextPath = searchParams.get("next") || "/";
+  // `next` is user-controlled: only same-site paths, never an outside URL.
+  const nextPath = safeNextPath(searchParams.get("next"));
+  const passwordUpdated = searchParams.get("reset") === "done";
+  const linkFailed = searchParams.get("error") === "link";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -47,47 +55,43 @@ function LoginForm() {
   };
 
   return (
-    <main className="login-shell relative min-h-screen overflow-hidden">
-      <div className="login-shell__wash" aria-hidden />
-      <div className="login-shell__grid" aria-hidden />
-      <div className="login-shell__orb login-shell__orb--a" aria-hidden />
-      <div className="login-shell__orb login-shell__orb--b" aria-hidden />
-
-      <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-6xl items-center gap-10 px-6 py-12 lg:grid-cols-2 lg:gap-16 lg:px-10">
-        <LoginBrand />
-
-        <form
-          onSubmit={handleSubmit}
-          className="flex w-full max-w-sm flex-col gap-4 justify-self-center lg:justify-self-end"
-        >
-          <LabeledInput
-            label="Email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="you@company.com"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-          />
-          <LabeledInput
-            label="Password"
-            type="password"
-            required
-            autoComplete="current-password"
-            placeholder="••••••••"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
-          {error && <AuthErrorMessage message={error} />}
-          <button
-            type="submit"
-            disabled={submitting}
-            className="mt-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)] active:bg-[var(--accent-active)] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {submitting ? "Signing in..." : "Sign in"}
-          </button>
-        </form>
-      </div>
-    </main>
+    <AuthShell
+      onSubmit={handleSubmit}
+      footer={
+        <>
+          <AuthLink href="/forgot-password">Forgot your password?</AuthLink>
+          {SIGNUP_ENABLED && (
+            <span>
+              New to Clonet? <AuthLink href="/signup">Create an account</AuthLink>
+            </span>
+          )}
+        </>
+      }
+    >
+      {passwordUpdated && <AuthNotice>Password updated. Sign in with your new password.</AuthNotice>}
+      {linkFailed && !error && (
+        <AuthErrorMessage message="That link has expired or was already used. Sign in, or request a new one." />
+      )}
+      <LabeledInput
+        label="Email"
+        type="email"
+        required
+        autoComplete="email"
+        placeholder="you@company.com"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+      />
+      <LabeledInput
+        label="Password"
+        type="password"
+        required
+        autoComplete="current-password"
+        placeholder="••••••••"
+        value={password}
+        onChange={(event) => setPassword(event.target.value)}
+      />
+      {error && <AuthErrorMessage message={error} />}
+      <AuthSubmit busy={submitting} label="Sign in" busyLabel="Signing in..." />
+    </AuthShell>
   );
 }
